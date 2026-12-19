@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     # Database
     DATABASE_URL: str = "postgresql+asyncpg://repomind:repomind_dev_password@localhost:5432/repomind"
     DATABASE_URL_SYNC: str = "postgresql+psycopg2://repomind:repomind_dev_password@localhost:5432/repomind"
+    DATABASE_URL_UNPOOLED: str = ""
     DB_POOL_SIZE: int = 10
     DB_MAX_OVERFLOW: int = 20
 
@@ -89,11 +90,18 @@ class Settings(BaseSettings):
                 v = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(params), parts.fragment))
         return v
 
+    def model_post_init(self, __context: object) -> None:
+        if "localhost" in self.DATABASE_URL and self.DATABASE_URL_UNPOOLED:
+            self.DATABASE_URL = self.normalize_async_db_url(self.DATABASE_URL_UNPOOLED)
+
     def get_sync_database_url(self) -> str:
-        """Return sync psycopg2 URL, falling back to DATABASE_URL when DATABASE_URL_SYNC is default."""
+        """Return sync psycopg2 URL, falling back to DATABASE_URL_UNPOOLED or DATABASE_URL."""
         sync_url = self.DATABASE_URL_SYNC
-        if "localhost" in sync_url and "localhost" not in self.DATABASE_URL:
-            sync_url = self.DATABASE_URL
+        if "localhost" in sync_url:
+            if self.DATABASE_URL_UNPOOLED:
+                sync_url = self.DATABASE_URL_UNPOOLED
+            elif "localhost" not in self.DATABASE_URL:
+                sync_url = self.DATABASE_URL
         if sync_url.startswith("postgres://"):
             sync_url = sync_url.replace("postgres://", "postgresql+psycopg2://", 1)
         elif sync_url.startswith("postgresql+asyncpg://"):
