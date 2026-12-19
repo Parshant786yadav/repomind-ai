@@ -231,13 +231,24 @@ async def get_executive_summary(
         f"{start_date.isoformat() if start_date else 'none'}:"
         f"{end_date.isoformat() if end_date else 'none'}:{len(commits)}:{commits[0].sha[:8]}"
     )
-    redis_client = aioredis.from_url(get_settings().REDIS_URL)
+    cached = None
+    redis_client = None
     try:
+        redis_client = aioredis.from_url(
+            get_settings().REDIS_URL,
+            socket_connect_timeout=0.5,
+            socket_timeout=0.5,
+        )
         cached = await redis_client.get(cache_key)
-        if cached:
-            return json.loads(cached)
     except Exception:
-        pass
+        redis_client = None
+    if cached:
+        try:
+            if redis_client:
+                await redis_client.aclose()
+        except Exception:
+            pass
+        return json.loads(cached)
 
     sorted_devs = sorted(dev_groups.values(), key=lambda d: d["commit_count"], reverse=True)
 
@@ -322,11 +333,16 @@ async def get_executive_summary(
         "developer_summaries": developer_summaries,
     }
 
-    try:
-        await redis_client.setex(cache_key, 300, json.dumps(payload))
-        await redis_client.aclose()
-    except Exception:
-        pass
+    if redis_client:
+        try:
+            await redis_client.setex(cache_key, 300, json.dumps(payload))
+        except Exception:
+            pass
+        finally:
+            try:
+                await redis_client.aclose()
+            except Exception:
+                pass
 
     return payload
 

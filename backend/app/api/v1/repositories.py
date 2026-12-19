@@ -1,19 +1,21 @@
 import uuid
 from datetime import datetime
 
-import redis.asyncio as aioredis
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_org
-from app.core.config import get_settings
 from app.db.session import get_db
 from app.models.commit import Commit, CommitAnalysis, DeveloperIdentity
 from app.models.github import Repository
 from app.models.organization import Organization
 from app.schemas.repository import RepositoryOut
-from app.workers.tasks import index_repository_task
+from app.workers.dispatcher import (
+    clear_stop_import_flag,
+    dispatch_index_repository,
+    set_stop_import_flag,
+)
 
 router = APIRouter(prefix="/repositories", tags=["Repositories"])
 
@@ -115,16 +117,11 @@ async def trigger_reindex(
     if not repo:
         raise HTTPException(status_code=404, detail="Repository not found")
 
-    r = aioredis.from_url(get_settings().REDIS_URL)
-    try:
-        await r.delete(f"repomind:stop_import:{repo.id}")
-    finally:
-        await r.aclose()
-
+    clear_stop_import_flag(str(repo.id))
     repo.index_status = "pending"
     await db.commit()
-    index_repository_task.delay(str(repo.id), True)
-    return {"status": "queued", "repository_id": str(repo.id)}
+    mode = dispatch_index_repository(str(repo.id), True)
+    return {"status": "queued", "mode": mode, "repository_id": str(repo.id)}
 
 
 @router.post("/{repository_id}/stop-import", status_code=status.HTTP_200_OK)
@@ -144,12 +141,7 @@ async def stop_historical_import(
     if not repo:
         raise HTTPException(status_code=404, detail="Repository not found")
 
-    r = aioredis.from_url(get_settings().REDIS_URL)
-    try:
-        await r.setex(f"repomind:stop_import:{repo.id}", 3600, "1")
-    finally:
-        await r.aclose()
-
+    set_stop_import_flag(str(repo.id))
     repo.index_status = "paused"
     await db.commit()
     return {

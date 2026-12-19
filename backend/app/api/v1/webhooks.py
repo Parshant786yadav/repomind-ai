@@ -8,7 +8,7 @@ from app.core.logging import get_logger
 from app.core.security import verify_github_webhook_signature
 from app.db.session import get_db
 from app.models.github import GitHubInstallation, Repository, WebhookDelivery
-from app.workers.tasks import process_push_event_task
+from app.workers.dispatcher import dispatch_push_event
 
 router = APIRouter(prefix="/webhooks", tags=["Webhooks"])
 logger = get_logger(__name__)
@@ -92,7 +92,7 @@ async def _handle_push_event(db: AsyncSession, payload: dict) -> None:
     )
     repos = result.scalars().all()
     for repo in repos:
-        process_push_event_task.delay(
+        dispatch_push_event(
             str(repo.id),
             branch,
             commit_shas,

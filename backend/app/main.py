@@ -39,9 +39,15 @@ app.add_middleware(
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     logger.exception("unhandled_exception", path=str(request.url.path), error=str(exc))
+    headers: dict[str, str] = {}
+    origin = request.headers.get("origin")
+    if origin and origin.rstrip("/") in settings.get_cors_origins():
+        headers["Access-Control-Allow-Origin"] = origin
+        headers["Access-Control-Allow-Credentials"] = "true"
     return JSONResponse(
         status_code=500,
         content={"detail": "An internal server error occurred."},
+        headers=headers,
     )
 
 

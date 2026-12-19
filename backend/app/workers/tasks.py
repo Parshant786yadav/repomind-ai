@@ -1,9 +1,6 @@
 import uuid
 from datetime import datetime, timedelta, timezone
 
-import redis
-
-from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.db.session import SyncSessionLocal
 from app.models.commit import Commit, DeveloperIdentity
@@ -14,6 +11,7 @@ from app.services.ai.report_generator import generate_activity_report
 from app.services.github.client import GitHubAppClient
 from app.services.intelligence.repo_indexer import RepositoryIndexer
 from app.workers.celery_app import celery_app
+from app.workers.dispatcher import is_import_stopped
 
 logger = get_logger(__name__)
 
@@ -111,57 +109,59 @@ def _upsert_commit_from_github(
     return commit
 
 
-@celery_app.task(bind=True, max_retries=3, default_retry_delay=30)
-def index_repository_task(self, repository_id: str, sync_recent_commits: bool = True) -> None:
-    """Full AST + Qdrant repository indexing and initial commit sync."""
+def run_index_repository(repository_id: str, sync_recent_commits: bool = True) -> None:
+    """Full AST + Qdrant repository indexing and initial commit sync (thread or Celery safe)."""
     with SyncSessionLocal() as db:
         repo = db.get(Repository, uuid.UUID(repository_id))
         if not repo:
             return
-        try:
-            indexer = RepositoryIndexer()
-            indexer.index_repository(db, repo)
+        indexer = RepositoryIndexer()
+        indexer.index_repository(db, repo)
 
-            if sync_recent_commits and repo.installation_id:
-                inst = db.get(GitHubInstallation, repo.installation_id)
-                if inst:
-                    gh = GitHubAppClient()
-                    since_dt = datetime.now(timezone.utc) - timedelta(days=15)
-                    recent = gh.list_recent_commits_sync(
-                        inst.installation_id,
-                        repo.full_name,
-                        branch=repo.default_branch,
-                        per_page=100,
-                        max_commits=200,
-                        since=since_dt,
-                    )
-                    redis_client = redis.from_url(get_settings().REDIS_URL)
-                    for item in recent:
-                        if redis_client.get(f"repomind:stop_import:{repository_id}"):
-                            logger.info("historical_import_stopped_by_user", repository_id=repository_id)
-                            repo.index_status = "paused"
-                            db.commit()
-                            break
-                        sha = item["sha"]
-                        try:
-                            details = gh.get_commit_details_sync(inst.installation_id, repo.full_name, sha)
-                            commit = _upsert_commit_from_github(db, repo, details, repo.default_branch)
-                            if commit.analysis_status in ("pending", "failed"):
-                                analyze_commit_with_langgraph(db, commit, repo.full_name)
-                        except Exception as commit_exc:
-                            logger.warning(
-                                "commit_sync_or_analysis_error",
-                                sha=sha,
-                                error=str(commit_exc),
-                            )
-        except Exception as exc:
-            logger.exception("index_repository_task_error", repository_id=repository_id, error=str(exc))
-            raise self.retry(exc=exc)
+        if sync_recent_commits and repo.installation_id:
+            inst = db.get(GitHubInstallation, repo.installation_id)
+            if inst:
+                gh = GitHubAppClient()
+                since_dt = datetime.now(timezone.utc) - timedelta(days=15)
+                recent = gh.list_recent_commits_sync(
+                    inst.installation_id,
+                    repo.full_name,
+                    branch=repo.default_branch,
+                    per_page=100,
+                    max_commits=200,
+                    since=since_dt,
+                )
+                for item in recent:
+                    if is_import_stopped(repository_id):
+                        logger.info("historical_import_stopped_by_user", repository_id=repository_id)
+                        repo.index_status = "paused"
+                        db.commit()
+                        break
+                    sha = item["sha"]
+                    try:
+                        details = gh.get_commit_details_sync(inst.installation_id, repo.full_name, sha)
+                        commit = _upsert_commit_from_github(db, repo, details, repo.default_branch)
+                        if commit.analysis_status in ("pending", "failed"):
+                            analyze_commit_with_langgraph(db, commit, repo.full_name)
+                    except Exception as commit_exc:
+                        logger.warning(
+                            "commit_sync_or_analysis_error",
+                            sha=sha,
+                            error=str(commit_exc),
+                        )
 
 
-@celery_app.task(bind=True, max_retries=3, default_retry_delay=15)
-def process_push_event_task(
-    self,
+@celery_app.task(bind=True, max_retries=3, default_retry_delay=30)
+def index_repository_task(self, repository_id: str, sync_recent_commits: bool = True) -> None:
+    """Celery wrapper for full AST + Qdrant repository indexing and initial commit sync."""
+    try:
+        run_index_repository(repository_id, sync_recent_commits)
+    except Exception as exc:
+        logger.exception("index_repository_task_error", repository_id=repository_id, error=str(exc))
+        raise self.retry(exc=exc)
+
+
+def run_process_push_event(
     repository_id: str,
     branch: str,
     commit_shas: list[str],
@@ -176,20 +176,32 @@ def process_push_event_task(
         if not inst:
             return
 
-        try:
-            if changed_files and branch == repo.default_branch:
-                indexer = RepositoryIndexer()
-                indexer.index_repository(db, repo, file_filter=changed_files)
+        if changed_files and branch == repo.default_branch:
+            indexer = RepositoryIndexer()
+            indexer.index_repository(db, repo, file_filter=changed_files)
 
-            gh = GitHubAppClient()
-            for sha in commit_shas:
-                details = gh.get_commit_details_sync(inst.installation_id, repo.full_name, sha)
-                commit = _upsert_commit_from_github(db, repo, details, branch)
-                if commit.analysis_status in ("pending", "failed"):
-                    analyze_commit_with_langgraph(db, commit, repo.full_name)
-        except Exception as exc:
-            logger.exception("process_push_event_failed", repository_id=repository_id, error=str(exc))
-            raise self.retry(exc=exc)
+        gh = GitHubAppClient()
+        for sha in commit_shas:
+            details = gh.get_commit_details_sync(inst.installation_id, repo.full_name, sha)
+            commit = _upsert_commit_from_github(db, repo, details, branch)
+            if commit.analysis_status in ("pending", "failed"):
+                analyze_commit_with_langgraph(db, commit, repo.full_name)
+
+
+@celery_app.task(bind=True, max_retries=3, default_retry_delay=15)
+def process_push_event_task(
+    self,
+    repository_id: str,
+    branch: str,
+    commit_shas: list[str],
+    changed_files: list[str],
+) -> None:
+    """Celery wrapper for processing a GitHub push webhook."""
+    try:
+        run_process_push_event(repository_id, branch, commit_shas, changed_files)
+    except Exception as exc:
+        logger.exception("process_push_event_failed", repository_id=repository_id, error=str(exc))
+        raise self.retry(exc=exc)
 
 
 @celery_app.task

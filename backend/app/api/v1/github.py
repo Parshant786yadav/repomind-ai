@@ -13,7 +13,7 @@ from app.models.organization import Organization
 from app.models.user import User
 from app.schemas.repository import ConnectRepoRequest, RepositoryOut
 from app.services.github.client import GitHubAppClient
-from app.workers.tasks import index_repository_task
+from app.workers.dispatcher import dispatch_index_repository
 
 router = APIRouter(prefix="/github", tags=["GitHub Integration"])
 
@@ -205,6 +205,6 @@ async def connect_repository(
     await db.commit()
     await db.refresh(repo)
 
-    # Dispatch background AST + Qdrant indexing + initial commit sync
-    index_repository_task.delay(str(repo.id), True)
+    # Dispatch background AST + Qdrant indexing + initial commit sync (Celery or thread fallback)
+    dispatch_index_repository(str(repo.id), True)
     return RepositoryOut.model_validate(repo)
