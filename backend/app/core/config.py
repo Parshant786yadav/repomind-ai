@@ -77,10 +77,32 @@ class Settings(BaseSettings):
     def normalize_async_db_url(cls, v: str) -> str:
         if isinstance(v, str):
             if v.startswith("postgres://"):
-                return v.replace("postgres://", "postgresql+asyncpg://", 1)
-            if v.startswith("postgresql://"):
-                return v.replace("postgresql://", "postgresql+asyncpg://", 1)
+                v = v.replace("postgres://", "postgresql+asyncpg://", 1)
+            elif v.startswith("postgresql://"):
+                v = v.replace("postgresql://", "postgresql+asyncpg://", 1)
+            if "postgresql+asyncpg://" in v and "?" in v:
+                from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+                parts = urlsplit(v)
+                params = [(k, val) for k, val in parse_qsl(parts.query) if k != "channel_binding"]
+                params = [("ssl", val) if k == "sslmode" else (k, val) for k, val in params]
+                v = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(params), parts.fragment))
         return v
+
+    def get_sync_database_url(self) -> str:
+        """Return sync psycopg2 URL, falling back to DATABASE_URL when DATABASE_URL_SYNC is default."""
+        sync_url = self.DATABASE_URL_SYNC
+        if "localhost" in sync_url and "localhost" not in self.DATABASE_URL:
+            sync_url = self.DATABASE_URL
+        if sync_url.startswith("postgres://"):
+            sync_url = sync_url.replace("postgres://", "postgresql+psycopg2://", 1)
+        elif sync_url.startswith("postgresql+asyncpg://"):
+            sync_url = sync_url.replace("postgresql+asyncpg://", "postgresql+psycopg2://", 1)
+        elif sync_url.startswith("postgresql://"):
+            sync_url = sync_url.replace("postgresql://", "postgresql+psycopg2://", 1)
+        if "ssl=" in sync_url and "sslmode=" not in sync_url:
+            sync_url = sync_url.replace("ssl=", "sslmode=")
+        return sync_url
 
     @field_validator("DATABASE_URL_SYNC", mode="before")
     @classmethod
