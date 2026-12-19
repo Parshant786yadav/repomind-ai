@@ -17,7 +17,7 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="text-center py-10 space-y-3">
+      <div className="text-center py-10 space-y-3 animate-modal-in">
         <CheckCircle2 className="h-10 w-10 text-emerald-600 mx-auto" aria-hidden="true" />
         <h2 className="text-xl font-bold text-slate-900">Inquiry Prepared</h2>
         <p className="text-sm text-slate-600 max-w-md mx-auto">
@@ -44,7 +44,7 @@ export function ContactForm() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+            className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm transition-colors focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
             placeholder="Alex Rivera"
           />
         </div>
@@ -58,7 +58,7 @@ export function ContactForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+            className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm transition-colors focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
             placeholder="alex@company.com"
           />
         </div>
@@ -73,7 +73,7 @@ export function ContactForm() {
           type="text"
           value={company}
           onChange={(e) => setCompany(e.target.value)}
-          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm transition-colors focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
           placeholder="Acme Corp"
         />
       </div>
@@ -88,14 +88,14 @@ export function ContactForm() {
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+          className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm transition-colors focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
           placeholder="Tell us about your team size, repositories, or deployment questions..."
         />
       </div>
 
       <button
         type="submit"
-        className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-lg text-sm"
+        className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2.5 rounded-lg text-sm tap-smooth shadow-sm"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
         Send Message

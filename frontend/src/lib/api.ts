@@ -50,12 +50,15 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
     headers,
   });
 
-  if (res.status === 401 && typeof window !== "undefined") {
-    clearAuthToken();
-    if (!window.location.pathname.startsWith("/login")) {
-      window.location.href = "/login";
+  if (res.status === 401) {
+    const errBody = await res.json().catch(() => ({ detail: "Unauthorized" }));
+    if (typeof window !== "undefined") {
+      clearAuthToken();
+      if (!window.location.pathname.startsWith("/login")) {
+        window.location.href = "/login";
+      }
     }
-    throw new Error("Unauthorized");
+    throw new Error(errBody.detail || "Unauthorized");
   }
 
   if (!res.ok) {

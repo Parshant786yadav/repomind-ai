@@ -34,6 +34,21 @@ class GitHubAppClient:
         }
         return jwt.encode(payload, private_key, algorithm="RS256")
 
+    async def get_installation(self, installation_id: int) -> dict[str, Any]:
+        """Fetch GitHub App installation metadata using the App JWT."""
+        app_jwt = self.create_app_jwt()
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            resp = await client.get(
+                f"{GITHUB_API_BASE}/app/installations/{installation_id}",
+                headers={
+                    "Authorization": f"Bearer {app_jwt}",
+                    "Accept": "application/vnd.github+json",
+                    "X-GitHub-Api-Version": "2022-11-28",
+                },
+            )
+            resp.raise_for_status()
+            return resp.json()
+
     async def get_installation_token(self, installation_id: int) -> str:
         """Exchange App JWT for a scoped installation access token."""
         app_jwt = self.create_app_jwt()

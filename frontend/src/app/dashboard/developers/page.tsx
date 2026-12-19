@@ -5,6 +5,7 @@ import { BadgeCheck, GitCommit, Clock } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import type { DeveloperActivity } from "@/lib/types";
 import { DateFilterBar, getTodayDateFilter, type DateRangeFilter } from "@/components/DateFilterBar";
+import { DeveloperCardsSkeleton } from "@/components/Skeletons";
 
 export default function DevelopersPage() {
   const [developers, setDevelopers] = useState<DeveloperActivity[]>([]);
@@ -12,15 +13,24 @@ export default function DevelopersPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
     const params = new URLSearchParams();
     if (dateFilter.startDate) params.set("start_date", dateFilter.startDate);
     if (dateFilter.endDate) params.set("end_date", dateFilter.endDate);
 
     apiFetch<DeveloperActivity[]>(`/commits/developers?${params.toString()}`)
-      .then(setDevelopers)
+      .then((list) => {
+        if (!cancelled) setDevelopers(list);
+      })
       .catch(console.error)
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [dateFilter]);
 
   return (
@@ -35,15 +45,18 @@ export default function DevelopersPage() {
       <DateFilterBar onChange={setDateFilter} />
 
       {loading ? (
-        <div className="text-sm text-slate-500">Loading developer activity...</div>
+        <DeveloperCardsSkeleton count={4} />
       ) : developers.length === 0 ? (
-        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-8 sm:p-10 text-center text-sm text-slate-500">
+        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-8 sm:p-10 text-center text-sm text-slate-500 animate-fade-in">
           No developer activity recorded for <strong>{dateFilter.label}</strong>.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-page-enter">
           {developers.map((dev) => (
-            <div key={dev.id} className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
+            <div
+              key={dev.id}
+              className="bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 rounded-xl p-4 sm:p-5 shadow-sm transition-all duration-200 ease-out"
+            >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="h-10 w-10 rounded-full bg-indigo-100 text-indigo-700 font-semibold flex items-center justify-center shrink-0">

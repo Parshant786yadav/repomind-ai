@@ -52,10 +52,10 @@ export function DateFilterBar({
   };
 
   const pillClass = (active: boolean) =>
-    `px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+    `px-3 py-1.5 rounded-lg text-xs font-medium tap-smooth ${
       active
         ? "bg-indigo-600 text-white shadow-sm"
-        : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
+        : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 hover:border-slate-300"
     }`;
 
   return (
@@ -117,8 +117,8 @@ export function DateFilterBar({
             setFromDate(val);
             applyRange(val, toDate);
           }}
-          className={`w-full sm:w-auto min-w-0 border rounded-lg px-2.5 py-1.5 sm:py-1 text-xs text-slate-700 ${
-            mode === "range" ? "border-indigo-500 bg-indigo-50/40" : "border-slate-200 bg-slate-50"
+          className={`w-full sm:w-auto min-w-0 border rounded-lg px-2.5 py-1.5 sm:py-1 text-xs text-slate-700 transition-colors focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 ${
+            mode === "range" ? "border-indigo-500 bg-indigo-50/40" : "border-slate-200 bg-slate-50 hover:border-slate-300"
           }`}
         />
         <span className="font-medium text-slate-500">To</span>
@@ -130,8 +130,8 @@ export function DateFilterBar({
             setToDate(val);
             applyRange(fromDate, val);
           }}
-          className={`w-full sm:w-auto min-w-0 border rounded-lg px-2.5 py-1.5 sm:py-1 text-xs text-slate-700 ${
-            mode === "range" ? "border-indigo-500 bg-indigo-50/40" : "border-slate-200 bg-slate-50"
+          className={`w-full sm:w-auto min-w-0 border rounded-lg px-2.5 py-1.5 sm:py-1 text-xs text-slate-700 transition-colors focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 ${
+            mode === "range" ? "border-indigo-500 bg-indigo-50/40" : "border-slate-200 bg-slate-50 hover:border-slate-300"
           }`}
         />
       </div>

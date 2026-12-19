@@ -7,7 +7,6 @@ import {
   BarChart3,
   Bug,
   ChevronDown,
-  ChevronUp,
   FileBarChart,
   FileCode2,
   GitCommitHorizontal,
@@ -53,9 +52,9 @@ export function HomeProductDemo() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium tap-smooth ${
                   active
-                    ? "bg-indigo-600 text-white"
+                    ? "bg-indigo-600 text-white shadow-sm"
                     : "bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white"
                 }`}
               >
@@ -69,7 +68,7 @@ export function HomeProductDemo() {
 
       <div className="p-4 sm:p-6 bg-slate-100 text-slate-900">
         {activeTab === "commit" && (
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+          <div key="commit" className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4 animate-page-enter">
             <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
               <div className="flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center justify-center shrink-0">
@@ -154,37 +153,41 @@ export function HomeProductDemo() {
               <button
                 type="button"
                 onClick={() => setShowEvidence((prev) => !prev)}
-                className="inline-flex items-center gap-1 text-xs text-indigo-600 hover:text-indigo-700 font-medium"
+                aria-expanded={showEvidence}
+                className="inline-flex items-center gap-1 text-xs text-indigo-600 hover:text-indigo-700 font-medium tap-smooth"
               >
                 {showEvidence ? "Hide Technical Evidence" : "View Technical Evidence"}
-                {showEvidence ? (
-                  <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ease-out ${
+                    showEvidence ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
               </button>
             </div>
 
-            {showEvidence && (
-              <div className="space-y-2 pt-1">
-                <div className="flex items-start gap-2 text-xs bg-slate-50 border border-slate-200 rounded-md px-3 py-2">
-                  <FileCode2 className="h-3.5 w-3.5 text-indigo-600 mt-0.5 shrink-0" aria-hidden="true" />
-                  <div className="font-mono text-[11px] text-slate-700 flex flex-wrap items-center gap-2">
-                    <span className="font-semibold">backend/app/api/v1/webhooks.py</span>
-                    <span className="bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded">L28–L64</span>
-                    <span className="inline-flex items-center gap-1 text-slate-500">
-                      <GitCommitHorizontal className="h-3 w-3" aria-hidden="true" />
-                      9a4f12e
-                    </span>
+            <div className="accordion-grid" data-open={showEvidence}>
+              <div className="accordion-inner">
+                <div className="space-y-2 pt-1">
+                  <div className="flex items-start gap-2 text-xs bg-slate-50 border border-slate-200 rounded-md px-3 py-2">
+                    <FileCode2 className="h-3.5 w-3.5 text-indigo-600 mt-0.5 shrink-0" aria-hidden="true" />
+                    <div className="font-mono text-[11px] text-slate-700 flex flex-wrap items-center gap-2">
+                      <span className="font-semibold">backend/app/api/v1/webhooks.py</span>
+                      <span className="bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded">L28–L64</span>
+                      <span className="inline-flex items-center gap-1 text-slate-500">
+                        <GitCommitHorizontal className="h-3 w-3" aria-hidden="true" />
+                        9a4f12e
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            )}
+            </div>
           </div>
         )}
 
         {activeTab === "overview" && (
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-5">
+          <div key="overview" className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-5 animate-page-enter">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-base font-bold text-slate-900">Developer Work Comparison (Last 7 Days)</h3>
@@ -207,7 +210,7 @@ export function HomeProductDemo() {
                 <div key={dev.name} className="border border-slate-200 rounded-xl p-3 bg-slate-50/50 flex flex-col items-center">
                   <div className="h-32 w-full flex flex-col items-center justify-end border-b border-slate-200 pb-2">
                     <span className="text-[11px] font-semibold text-slate-700 mb-1.5">{dev.lines} lines</span>
-                    <div className={`w-12 rounded-t-lg ${dev.pct} ${dev.barColor}`} />
+                    <div className={`w-12 rounded-t-lg transition-all duration-500 ease-out ${dev.pct} ${dev.barColor}`} />
                   </div>
                   <div className="text-xs font-bold text-slate-900 mt-2">{dev.name}</div>
                   <div className="text-[11px] text-slate-500">{dev.commits} commits</div>
@@ -221,7 +224,7 @@ export function HomeProductDemo() {
         )}
 
         {activeTab === "chat" && (
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+          <div key="chat" className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4 animate-page-enter">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-slate-900">Executive AI Chat (AST + Qdrant RAG)</h3>
               <span className="text-xs font-medium text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">
@@ -250,7 +253,7 @@ export function HomeProductDemo() {
         )}
 
         {activeTab === "report" && (
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+          <div key="report" className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4 animate-page-enter">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">

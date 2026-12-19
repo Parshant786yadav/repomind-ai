@@ -46,7 +46,7 @@ export function DeveloperWorkChart({
           <button
             type="button"
             onClick={() => setMetric("lines")}
-            className={`px-3 py-1.5 sm:py-1 rounded-md transition-colors ${
+            className={`px-3 py-1.5 sm:py-1 rounded-md tap-smooth ${
               metric === "lines"
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
@@ -57,7 +57,7 @@ export function DeveloperWorkChart({
           <button
             type="button"
             onClick={() => setMetric("commits")}
-            className={`px-3 py-1.5 sm:py-1 rounded-md transition-colors ${
+            className={`px-3 py-1.5 sm:py-1 rounded-md tap-smooth ${
               metric === "commits"
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-600 hover:text-slate-900"
@@ -96,7 +96,7 @@ export function DeveloperWorkChart({
                   <div className="w-full flex items-end justify-center h-36">
                     <div
                       style={{ height: `${pct}%` }}
-                      className={`w-10 sm:w-16 rounded-t-xl transition-all duration-500 shadow-sm group-hover:opacity-90 ${
+                      className={`w-10 sm:w-16 rounded-t-xl transition-all duration-500 ease-out shadow-sm group-hover:scale-x-105 group-hover:shadow-md ${
                         isTop
                           ? "bg-gradient-to-t from-indigo-600 to-indigo-400"
                           : "bg-gradient-to-t from-sky-500 to-sky-300"

@@ -5,6 +5,7 @@ import { apiFetch } from "@/lib/api";
 import type { CommitItem, DeveloperActivity, Repository } from "@/lib/types";
 import { CommitCard } from "@/components/CommitCard";
 import { DateFilterBar, getTodayDateFilter, type DateRangeFilter } from "@/components/DateFilterBar";
+import { CommitListSkeleton } from "@/components/Skeletons";
 
 export default function CommitsPage() {
   const [commits, setCommits] = useState<CommitItem[]>([]);
@@ -22,6 +23,7 @@ export default function CommitsPage() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
     const params = new URLSearchParams({ limit: "50" });
     if (repoId) params.set("repository_id", repoId);
@@ -31,9 +33,17 @@ export default function CommitsPage() {
     if (dateFilter.endDate) params.set("end_date", dateFilter.endDate);
 
     apiFetch<CommitItem[]>(`/commits?${params.toString()}`)
-      .then(setCommits)
+      .then((list) => {
+        if (!cancelled) setCommits(list);
+      })
       .catch(console.error)
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [repoId, developerLogin, riskLevel, dateFilter]);
 
   return (
@@ -50,7 +60,7 @@ export default function CommitsPage() {
           <select
             value={developerLogin}
             onChange={(e) => setDeveloperLogin(e.target.value)}
-            className="w-full lg:w-auto min-w-0 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-700"
+            className="w-full lg:w-auto min-w-0 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:border-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
           >
             <option value="">All Committers</option>
             {developers.map((d) => (
@@ -63,7 +73,7 @@ export default function CommitsPage() {
           <select
             value={repoId}
             onChange={(e) => setRepoId(e.target.value)}
-            className="w-full lg:w-auto min-w-0 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-700"
+            className="w-full lg:w-auto min-w-0 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:border-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
           >
             <option value="">All Repositories</option>
             {repos.map((r) => (
@@ -76,7 +86,7 @@ export default function CommitsPage() {
           <select
             value={riskLevel}
             onChange={(e) => setRiskLevel(e.target.value)}
-            className="w-full lg:w-auto min-w-0 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-700"
+            className="w-full lg:w-auto min-w-0 bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:border-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
           >
             <option value="">All Risk Levels</option>
             <option value="low">Low Risk</option>
@@ -90,13 +100,13 @@ export default function CommitsPage() {
       <DateFilterBar onChange={setDateFilter} />
 
       {loading ? (
-        <div className="text-sm text-slate-500">Loading commit insights...</div>
+        <CommitListSkeleton count={3} />
       ) : commits.length === 0 ? (
-        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center text-sm text-slate-500">
+        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center text-sm text-slate-500 animate-fade-in">
           No commits match your current filters ({dateFilter.label}).
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-4 animate-page-enter">
           {commits.map((commit) => (
             <CommitCard key={commit.id} commit={commit} />
           ))}

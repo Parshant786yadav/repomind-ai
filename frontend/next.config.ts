@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   compress: true,
   trailingSlash: false,
   images: {
-    formats: ["image/avif", "image/webp"],
+    unoptimized: true,
   },
   async redirects() {
     return [

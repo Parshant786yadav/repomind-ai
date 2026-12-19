@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Sidebar } from "@/components/Sidebar";
+import { DashboardWorkspaceSkeleton } from "@/components/Skeletons";
 import { apiFetch, getAuthToken, setSelectedOrgId } from "@/lib/api";
 import type { User } from "@/lib/types";
 
@@ -32,11 +33,7 @@ export function DashboardAuthShell({ children }: { children: React.ReactNode }) 
   }, [router]);
 
   if (!ready) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-sm text-slate-500">
-        Loading RepoMind AI workspace...
-      </div>
-    );
+    return <DashboardWorkspaceSkeleton />;
   }
 
   return (

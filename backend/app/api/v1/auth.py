@@ -146,6 +146,33 @@ async def github_oauth_callback(
 
     if not code:
         if install_org_id and installation_id:
+            from app.models.github import GitHubInstallation
+
+            gh_client = GitHubAppClient()
+            try:
+                inst_data = await gh_client.get_installation(installation_id)
+                account = inst_data.get("account") or {}
+                existing_inst = await db.execute(
+                    select(GitHubInstallation).where(GitHubInstallation.installation_id == installation_id)
+                )
+                inst_record = existing_inst.scalar_one_or_none()
+                if not inst_record:
+                    inst_record = GitHubInstallation(
+                        organization_id=install_org_id,
+                        installation_id=installation_id,
+                        account_login=account.get("login", "unknown"),
+                        account_type=account.get("type", "User"),
+                        target_type=inst_data.get("repository_selection", "selected"),
+                        permissions=inst_data.get("permissions", {}),
+                    )
+                    db.add(inst_record)
+                else:
+                    inst_record.organization_id = install_org_id
+                    inst_record.account_login = account.get("login", inst_record.account_login)
+                    inst_record.permissions = inst_data.get("permissions", inst_record.permissions)
+                await db.commit()
+            except Exception:
+                await db.rollback()
             return RedirectResponse(
                 url=f"{settings.FRONTEND_URL}/dashboard/repositories?installed=true&installation_id={installation_id}"
             )

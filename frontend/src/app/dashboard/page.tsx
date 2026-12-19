@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -26,6 +26,7 @@ import type {
 import { CommitCard } from "@/components/CommitCard";
 import { DateFilterBar, getTodayDateFilter, type DateRangeFilter } from "@/components/DateFilterBar";
 import { DeveloperWorkChart } from "@/components/DeveloperWorkChart";
+import { CommitListSkeleton, ExecutiveSummarySkeleton } from "@/components/Skeletons";
 
 type ModalSection = "repositories" | "commits" | "developers" | "alerts" | null;
 
@@ -54,7 +55,10 @@ export default function DashboardOverviewPage() {
     return params;
   }, []);
 
+  const modalReqIdRef = useRef(0);
+
   useEffect(() => {
+    let cancelled = false;
     const ovParams = buildDateParams(dateFilter);
     const sumParams = buildDateParams(dateFilter);
     const devParams = buildDateParams(dateFilter);
@@ -67,19 +71,28 @@ export default function DashboardOverviewPage() {
       apiFetch<DeveloperActivity[]>(`/commits/developers?${devParams.toString()}`),
     ])
       .then(([ov, es, rp, dv]) => {
+        if (cancelled) return;
         setOverview(ov);
         setExecSummary(es);
         setRepos(rp);
         setDevelopers(dv);
       })
       .catch(console.error)
-      .finally(() => setSummaryLoading(false));
+      .finally(() => {
+        if (!cancelled) setSummaryLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [dateFilter, buildDateParams]);
 
   const openSectionModal = async (section: ModalSection) => {
     setActiveModal(section);
     if (section === "commits" || section === "alerts") {
+      const reqId = ++modalReqIdRef.current;
       setModalLoading(true);
+      setModalCommits([]);
       const params = buildDateParams(dateFilter);
       params.set("limit", "50");
       if (section === "alerts") {
@@ -87,22 +100,31 @@ export default function DashboardOverviewPage() {
       }
       try {
         const list = await apiFetch<CommitItem[]>(`/commits?${params.toString()}`);
-        setModalCommits(list);
+        if (modalReqIdRef.current === reqId) {
+          setModalCommits(list);
+        }
       } catch (err) {
         console.error(err);
       } finally {
-        setModalLoading(false);
+        if (modalReqIdRef.current === reqId) {
+          setModalLoading(false);
+        }
       }
     }
   };
 
   useEffect(() => {
     if (!activeModal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveModal(null);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [activeModal]);
 
   return (
@@ -116,7 +138,7 @@ export default function DashboardOverviewPage() {
         </div>
         <Link
           href="/dashboard/repositories"
-          className="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2.5 sm:py-2 rounded-lg transition-colors w-full sm:w-auto shrink-0"
+          className="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2.5 sm:py-2 rounded-lg shadow-sm tap-smooth w-full sm:w-auto shrink-0"
         >
           Connect Repository
         </Link>
@@ -128,7 +150,7 @@ export default function DashboardOverviewPage() {
         <button
           type="button"
           onClick={() => openSectionModal("repositories")}
-          className="text-left bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-md rounded-xl p-5 transition-all cursor-pointer"
+          className="text-left bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-md hover:-translate-y-0.5 rounded-xl p-5 tap-smooth cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Connected Repositories</span>
@@ -143,7 +165,7 @@ export default function DashboardOverviewPage() {
         <button
           type="button"
           onClick={() => openSectionModal("commits")}
-          className="text-left bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-md rounded-xl p-5 transition-all cursor-pointer"
+          className="text-left bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-md hover:-translate-y-0.5 rounded-xl p-5 tap-smooth cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Analyzed Commits</span>
@@ -161,7 +183,7 @@ export default function DashboardOverviewPage() {
         <button
           type="button"
           onClick={() => openSectionModal("developers")}
-          className="text-left bg-white border border-slate-200 hover:border-sky-300 hover:shadow-md rounded-xl p-5 transition-all cursor-pointer"
+          className="text-left bg-white border border-slate-200 hover:border-sky-300 hover:shadow-md hover:-translate-y-0.5 rounded-xl p-5 tap-smooth cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Active Developers</span>
@@ -176,7 +198,7 @@ export default function DashboardOverviewPage() {
         <button
           type="button"
           onClick={() => openSectionModal("alerts")}
-          className="text-left bg-white border border-slate-200 hover:border-amber-300 hover:shadow-md rounded-xl p-5 transition-all cursor-pointer"
+          className="text-left bg-white border border-slate-200 hover:border-amber-300 hover:shadow-md hover:-translate-y-0.5 rounded-xl p-5 tap-smooth cursor-pointer"
         >
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>High-Risk Alerts</span>
@@ -198,7 +220,7 @@ export default function DashboardOverviewPage() {
                 type="button"
                 key={r.id}
                 onClick={() => openSectionModal("repositories")}
-                className="text-left border border-slate-200 hover:border-indigo-300 rounded-lg p-3.5 bg-slate-50/50 transition-colors cursor-pointer"
+                className="text-left border border-slate-200 hover:border-indigo-300 hover:shadow-sm hover:-translate-y-0.5 rounded-lg p-3.5 bg-slate-50/50 tap-smooth cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-semibold text-slate-900 truncate">{r.full_name}</span>
@@ -236,15 +258,13 @@ export default function DashboardOverviewPage() {
         </div>
 
         {summaryLoading ? (
-          <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 text-center text-sm text-slate-500">
-            Synthesizing executive summary for {dateFilter.label}...
-          </div>
+          <ExecutiveSummarySkeleton />
         ) : !execSummary || execSummary.total_commits === 0 || !execSummary.overall_summary ? (
-          <div className="bg-white border border-dashed border-slate-300 rounded-xl p-8 sm:p-10 text-center text-sm text-slate-500">
+          <div className="bg-white border border-dashed border-slate-300 rounded-xl p-8 sm:p-10 text-center text-sm text-slate-500 animate-fade-in">
             No commits recorded for <strong>{dateFilter.label}</strong>. Select <strong>All</strong> or another date range above.
           </div>
         ) : (
-          <div className="space-y-5">
+          <div className="space-y-5 animate-page-enter">
             {/* Combined Project-Wide Summary */}
             <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -327,7 +347,7 @@ export default function DashboardOverviewPage() {
                 {execSummary.developer_summaries.map((dev, idx) => (
                   <div
                     key={`${dev.github_login || dev.author_name}-${idx}`}
-                    className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3"
+                    className="bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 rounded-xl p-4 sm:p-5 shadow-sm space-y-3 transition-all duration-200 ease-out"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
@@ -385,11 +405,11 @@ export default function DashboardOverviewPage() {
 
       {activeModal && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
           onClick={() => setActiveModal(null)}
         >
           <div
-            className="bg-white border border-slate-200 rounded-t-2xl sm:rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] sm:max-h-[85vh] flex flex-col"
+            className="bg-white border border-slate-200 rounded-t-2xl sm:rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] sm:max-h-[85vh] flex flex-col animate-modal-in"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-slate-200 flex items-center justify-between gap-3">
@@ -405,7 +425,7 @@ export default function DashboardOverviewPage() {
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 shrink-0"
+                className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 shrink-0 tap-smooth"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />
@@ -458,15 +478,15 @@ export default function DashboardOverviewPage() {
 
               {(activeModal === "commits" || activeModal === "alerts") &&
                 (modalLoading ? (
-                  <p className="text-sm text-slate-500 text-center py-8">Loading commits...</p>
+                  <CommitListSkeleton count={2} />
                 ) : modalCommits.length === 0 ? (
-                  <p className="text-sm text-slate-500 text-center py-8">
+                  <p className="text-sm text-slate-500 text-center py-8 animate-fade-in">
                     {activeModal === "alerts"
                       ? `No high-risk or critical alerts for ${dateFilter.label}.`
                       : `No commits found for ${dateFilter.label}.`}
                   </p>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-4 animate-page-enter">
                     {modalCommits.map((c) => (
                       <CommitCard key={c.id} commit={c} />
                     ))}

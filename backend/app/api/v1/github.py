@@ -56,9 +56,22 @@ async def sync_installations(
             detail="Click 'Install GitHub App' first (or sign in with GitHub) to link your repositories.",
         )
 
-    user_token = decrypt_secret(current_user.encrypted_github_oauth_token)
+    try:
+        user_token = decrypt_secret(current_user.encrypted_github_oauth_token)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=401,
+            detail="Stored GitHub authorization expired or could not be decrypted. Please sign out and click 'Continue with GitHub' again.",
+        ) from exc
+
     gh = GitHubAppClient()
-    installations = await gh.list_user_installations(user_token)
+    try:
+        installations = await gh.list_user_installations(user_token)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"GitHub could not list installations ({exc}). Try signing out and clicking 'Continue with GitHub' again.",
+        ) from exc
 
     synced = []
     for inst in installations:

@@ -19,7 +19,6 @@ import {
   Newspaper,
   Mail,
   ChevronDown,
-  ChevronUp,
 } from "lucide-react";
 import { clearAuthToken } from "@/lib/api";
 import type { User } from "@/lib/types";
@@ -51,7 +50,7 @@ function SidebarContent({
   return (
     <div className="flex flex-col h-full bg-slate-950 text-slate-200">
       <div className="p-5 border-b border-slate-800 flex items-center justify-between gap-3">
-        <Link href="/" className="flex items-center gap-3 min-w-0 hover:opacity-90">
+        <Link href="/" className="flex items-center gap-3 min-w-0 hover:opacity-90 tap-smooth">
           <div className="h-9 w-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold shadow-sm shrink-0">
             <ShieldCheck className="h-5 w-5" />
           </div>
@@ -64,7 +63,7 @@ function SidebarContent({
           <button
             type="button"
             onClick={onClose}
-            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900"
+            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 tap-smooth"
             aria-label="Close sidebar"
           >
             <X className="h-5 w-5" />
@@ -96,9 +95,9 @@ function SidebarContent({
               key={item.href}
               href={item.href}
               onClick={onNavigate}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium tap-smooth ${
                 active
-                  ? "bg-indigo-600 text-white"
+                  ? "bg-indigo-600 text-white shadow-sm shadow-indigo-900/40"
                   : "text-slate-300 hover:bg-slate-900 hover:text-white"
               }`}
             >
@@ -113,52 +112,54 @@ function SidebarContent({
             type="button"
             onClick={() => setResourcesOpen((prev) => !prev)}
             aria-expanded={resourcesOpen}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-slate-400 hover:bg-slate-900 hover:text-white transition-colors"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-slate-400 hover:bg-slate-900 hover:text-white tap-smooth"
           >
             <span>Guides &amp; Resources</span>
-            {resourcesOpen ? (
-              <ChevronUp className="h-3.5 w-3.5 shrink-0" />
-            ) : (
-              <ChevronDown className="h-3.5 w-3.5 shrink-0" />
-            )}
+            <ChevronDown
+              className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-out ${
+                resourcesOpen ? "rotate-180" : ""
+              }`}
+            />
           </button>
 
-          {resourcesOpen && (
-            <div className="mt-1 space-y-1">
-              <Link
-                href="/how-it-works"
-                onClick={onNavigate}
-                className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-slate-900 hover:text-white"
-              >
-                <HelpCircle className="h-3.5 w-3.5 shrink-0" />
-                How It Works
-              </Link>
-              <Link
-                href="/how-to-use"
-                onClick={onNavigate}
-                className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-slate-900 hover:text-white"
-              >
-                <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                How to Use
-              </Link>
-              <Link
-                href="/blog"
-                onClick={onNavigate}
-                className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-slate-900 hover:text-white"
-              >
-                <Newspaper className="h-3.5 w-3.5 shrink-0" />
-                Blog
-              </Link>
-              <Link
-                href="/contact"
-                onClick={onNavigate}
-                className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-slate-900 hover:text-white"
-              >
-                <Mail className="h-3.5 w-3.5 shrink-0" />
-                About &amp; Contact
-              </Link>
+          <div className="accordion-grid" data-open={resourcesOpen}>
+            <div className="accordion-inner">
+              <div className="mt-1 space-y-1">
+                <Link
+                  href="/how-it-works"
+                  onClick={onNavigate}
+                  className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-slate-900 hover:text-white tap-smooth"
+                >
+                  <HelpCircle className="h-3.5 w-3.5 shrink-0" />
+                  How It Works
+                </Link>
+                <Link
+                  href="/how-to-use"
+                  onClick={onNavigate}
+                  className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-slate-900 hover:text-white tap-smooth"
+                >
+                  <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                  How to Use
+                </Link>
+                <Link
+                  href="/blog"
+                  onClick={onNavigate}
+                  className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-slate-900 hover:text-white tap-smooth"
+                >
+                  <Newspaper className="h-3.5 w-3.5 shrink-0" />
+                  Blog
+                </Link>
+                <Link
+                  href="/contact"
+                  onClick={onNavigate}
+                  className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-slate-900 hover:text-white tap-smooth"
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0" />
+                  About &amp; Contact
+                </Link>
+              </div>
             </div>
-          )}
+          </div>
         </div>
       </nav>
 
@@ -176,7 +177,7 @@ function SidebarContent({
         )}
         <button
           onClick={onLogout}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-900 transition-colors"
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-900 tap-smooth"
         >
           <LogOut className="h-3.5 w-3.5" />
           Sign out
@@ -217,12 +218,12 @@ export function Sidebar({ user }: { user: User | null }) {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="p-2 -ml-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-900"
+            className="p-2 -ml-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-900 tap-smooth"
             aria-label="Open navigation menu"
           >
             <Menu className="h-5 w-5" />
           </button>
-          <Link href="/dashboard" className="flex items-center gap-2 min-w-0">
+          <Link href="/dashboard" className="flex items-center gap-2 min-w-0 tap-smooth">
             <div className="h-7 w-7 rounded-md bg-indigo-600 flex items-center justify-center text-white shrink-0">
               <ShieldCheck className="h-4 w-4" />
             </div>
@@ -251,10 +252,10 @@ export function Sidebar({ user }: { user: User | null }) {
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm animate-fade-in"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-72 max-w-[85vw] h-full border-r border-slate-800 shadow-2xl">
+          <aside className="relative z-10 w-72 max-w-[85vw] h-full border-r border-slate-800 shadow-2xl animate-slide-in-left">
             <SidebarContent
               user={user}
               pathname={pathname}

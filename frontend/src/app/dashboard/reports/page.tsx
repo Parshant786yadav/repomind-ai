@@ -1,25 +1,42 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AlertTriangle, Calendar, CheckCircle2, FileBarChart, Loader2 } from "lucide-react";
+import { AlertTriangle, Calendar, CheckCircle2, FileBarChart, Loader2, X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import type { ActivityReport } from "@/lib/types";
 import { EvidenceBadgeList } from "@/components/EvidenceBadgeList";
+import { ReportsSkeleton } from "@/components/Skeletons";
 
 export default function ReportsPage() {
   const [reports, setReports] = useState<ActivityReport[]>([]);
-  const [generating, setGenerating] = useState(false);
-
-  const loadReports = () => {
-    apiFetch<ActivityReport[]>("/reports").then(setReports).catch(console.error);
-  };
+  const [loading, setLoading] = useState(true);
+  const [generatingType, setGeneratingType] = useState<"daily" | "weekly" | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    loadReports();
+    let cancelled = false;
+    setLoading(true);
+    apiFetch<ActivityReport[]>("/reports")
+      .then((list) => {
+        if (!cancelled) setReports(list);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setErrorMsg(err instanceof Error ? err.message : "Failed to load activity reports");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleGenerate = async (periodType: "daily" | "weekly") => {
-    setGenerating(true);
+    setErrorMsg(null);
+    setGeneratingType(periodType);
     try {
       const created = await apiFetch<ActivityReport>("/reports/generate", {
         method: "POST",
@@ -27,9 +44,9 @@ export default function ReportsPage() {
       });
       setReports((prev) => [created, ...prev]);
     } catch (err) {
-      console.error(err);
+      setErrorMsg(err instanceof Error ? err.message : "Failed to generate report");
     } finally {
-      setGenerating(false);
+      setGeneratingType(null);
     }
   };
 
@@ -46,31 +63,50 @@ export default function ReportsPage() {
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             onClick={() => handleGenerate("daily")}
-            disabled={generating}
-            className="flex-1 sm:flex-initial justify-center border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium px-3.5 py-2 rounded-lg inline-flex items-center gap-2 whitespace-nowrap"
+            disabled={generatingType !== null}
+            className="flex-1 sm:flex-initial justify-center border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-60 text-slate-700 text-sm font-medium px-3.5 py-2 rounded-lg inline-flex items-center gap-2 whitespace-nowrap tap-smooth"
           >
-            {generating && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            Generate Daily
+            {generatingType === "daily" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+            {generatingType === "daily" ? "Generating..." : "Generate Daily"}
           </button>
           <button
             onClick={() => handleGenerate("weekly")}
-            disabled={generating}
-            className="flex-1 sm:flex-initial justify-center bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg inline-flex items-center gap-2 whitespace-nowrap"
+            disabled={generatingType !== null}
+            className="flex-1 sm:flex-initial justify-center bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-medium px-4 py-2 rounded-lg inline-flex items-center gap-2 whitespace-nowrap shadow-sm tap-smooth"
           >
-            {generating && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            Generate Weekly
+            {generatingType === "weekly" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+            {generatingType === "weekly" ? "Generating..." : "Generate Weekly"}
           </button>
         </div>
       </div>
 
-      {reports.length === 0 ? (
-        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-8 sm:p-10 text-center text-sm text-slate-500">
+      {errorMsg && (
+        <div className="flex items-start justify-between gap-3 text-sm text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-4 py-3 animate-slide-down">
+          <span>{errorMsg}</span>
+          <button
+            type="button"
+            onClick={() => setErrorMsg(null)}
+            className="p-0.5 rounded hover:bg-rose-100 shrink-0 tap-smooth"
+            aria-label="Dismiss error"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
+      {loading ? (
+        <ReportsSkeleton count={2} />
+      ) : reports.length === 0 ? (
+        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-8 sm:p-10 text-center text-sm text-slate-500 animate-fade-in">
           No reports generated yet. Click &ldquo;Generate Weekly&rdquo; or &ldquo;Generate Daily&rdquo; above.
         </div>
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-5 animate-page-enter">
           {reports.map((report) => (
-            <div key={report.id} className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm space-y-4">
+            <div
+              key={report.id}
+              className="bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 rounded-xl p-4 sm:p-6 shadow-sm space-y-4 transition-all duration-200 ease-out"
+            >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">

@@ -158,21 +158,21 @@ export default function HomePage() {
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
             <Link
               href="/login"
-              className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-xl transition-colors"
+              className="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-indigo-900/30 tap-smooth"
             >
               Launch Dashboard Free
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/how-to-use"
-              className="inline-flex items-center justify-center gap-2 border border-slate-700 hover:border-slate-500 text-slate-200 font-medium px-6 py-3 rounded-xl transition-colors"
+              className="inline-flex items-center justify-center gap-2 border border-slate-700 hover:border-slate-500 text-slate-200 font-medium px-6 py-3 rounded-xl tap-smooth"
             >
               <BookOpen className="h-4 w-4" aria-hidden="true" />
               5-Step Setup Guide
             </Link>
             <Link
               href="/docs"
-              className="inline-flex items-center justify-center gap-2 border border-slate-800 bg-slate-900/70 hover:border-slate-600 text-slate-300 font-medium px-5 py-3 rounded-xl transition-colors"
+              className="inline-flex items-center justify-center gap-2 border border-slate-800 bg-slate-900/70 hover:border-slate-600 text-slate-300 font-medium px-5 py-3 rounded-xl tap-smooth"
             >
               Technical Docs
             </Link>
@@ -212,7 +212,7 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-              <figure className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 space-y-3">
+              <figure className="bg-slate-900 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 rounded-2xl p-3 sm:p-4 space-y-3 transition-all duration-300 ease-out">
                 <div className="overflow-hidden rounded-xl border border-slate-800">
                   <Image
                     src="/images/repomind-dashboard-overview.png"
@@ -228,7 +228,7 @@ export default function HomePage() {
                 </figcaption>
               </figure>
 
-              <figure className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 space-y-3">
+              <figure className="bg-slate-900 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 rounded-2xl p-3 sm:p-4 space-y-3 transition-all duration-300 ease-out">
                 <div className="overflow-hidden rounded-xl border border-slate-800">
                   <Image
                     src="/images/repomind-commit-analysis.png"
@@ -245,7 +245,7 @@ export default function HomePage() {
               </figure>
             </div>
 
-            <figure className="bg-slate-900 border border-slate-800 rounded-2xl p-3 sm:p-4 space-y-3">
+            <figure className="bg-slate-900 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 rounded-2xl p-3 sm:p-4 space-y-3 transition-all duration-300 ease-out">
               <div className="overflow-hidden rounded-xl border border-slate-800">
                 <Image
                   src="/images/repomind-ai-chat-reports.png"
@@ -280,7 +280,7 @@ export default function HomePage() {
               return (
                 <div
                   key={sol.href}
-                  className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-5 hover:border-slate-700 transition-colors"
+                  className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between gap-5 hover:border-indigo-500/40 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-950/50 transition-all duration-300 ease-out"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
@@ -347,7 +347,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 p-2 sm:p-3">
+            <div className="overflow-hidden rounded-2xl border border-slate-800 hover:border-slate-700 bg-slate-950 p-2 sm:p-3 transition-colors duration-300">
               <Image
                 src="/images/repomind-architecture-pipeline.png"
                 alt="Four-stage RepoMind AI technical pipeline: GitHub App and HMAC webhooks, Tree-sitter AST parser, Qdrant multi-tenant RAG index, and LangGraph plus Langfuse evidence verification"
@@ -381,7 +381,7 @@ export default function HomePage() {
                   text: "LangGraph synthesizes plain-English summaries and risk levels while validating file citations in Langfuse.",
                 },
               ].map((item) => (
-                <div key={item.step} className="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
+                <div key={item.step} className="bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 rounded-xl p-5 space-y-2 transition-all duration-300 ease-out">
                   <span className="font-mono text-xs font-semibold text-indigo-400">STEP {item.step}</span>
                   <h3 className="font-semibold text-white">{item.title}</h3>
                   <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{item.text}</p>
@@ -403,7 +403,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 space-y-3">
+            <div className="bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 rounded-2xl p-6 space-y-3 transition-all duration-300 ease-out">
               <Briefcase className="h-6 w-6 text-indigo-400" aria-hidden="true" />
               <h3 className="text-lg font-semibold text-white">Non-Technical Founders &amp; CEOs</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
@@ -414,7 +414,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 space-y-3">
+            <div className="bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 rounded-2xl p-6 space-y-3 transition-all duration-300 ease-out">
               <Users className="h-6 w-6 text-emerald-400" aria-hidden="true" />
               <h3 className="text-lg font-semibold text-white">Product &amp; Project Managers</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
@@ -425,7 +425,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 space-y-3">
+            <div className="bg-slate-900/70 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 rounded-2xl p-6 space-y-3 transition-all duration-300 ease-out">
               <Code2 className="h-6 w-6 text-sky-400" aria-hidden="true" />
               <h3 className="text-lg font-semibold text-white">Software Development Teams</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
@@ -454,15 +454,15 @@ export default function HomePage() {
               {HOME_FAQS.map((faq) => (
                 <details
                   key={faq.question}
-                  className="group bg-slate-900/80 border border-slate-800 rounded-xl p-5 open:border-indigo-700/60"
+                  className="group bg-slate-900/80 border border-slate-800 hover:border-slate-700 rounded-xl p-5 open:border-indigo-700/60 transition-colors duration-200"
                 >
                   <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-white text-sm sm:text-base">
                     <span>{faq.question}</span>
-                    <span className="text-indigo-400 text-lg leading-none group-open:rotate-45 transition-transform">
+                    <span className="text-indigo-400 text-lg leading-none group-open:rotate-45 transition-transform duration-200">
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 text-sm text-slate-300 leading-relaxed">{faq.answer}</p>
+                  <p className="mt-3 text-sm text-slate-300 leading-relaxed animate-slide-down">{faq.answer}</p>
                 </details>
               ))}
             </div>
@@ -487,14 +487,14 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-sm tap-smooth"
               >
                 Get Started Free
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/blog"
-                className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium text-white transition-colors"
+                className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium text-white tap-smooth"
               >
                 Read Engineering Blog
               </Link>

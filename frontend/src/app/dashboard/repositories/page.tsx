@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GitBranch, Lock, Globe, RefreshCw, Plus, Trash2, ExternalLink } from "lucide-react";
+import { GitBranch, Lock, Globe, RefreshCw, Plus, Trash2, ExternalLink, Loader2, X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import type { Repository } from "@/lib/types";
+import { RepoCardsSkeleton } from "@/components/Skeletons";
 
 interface Installation {
   id: string;
@@ -29,9 +30,32 @@ export default function RepositoriesPage() {
   const [installations, setInstallations] = useState<Installation[]>([]);
   const [selectedInstId, setSelectedInstId] = useState<number | null>(null);
   const [availableRepos, setAvailableRepos] = useState<AvailableRepo[]>([]);
-  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [syncing, setSyncing] = useState(false);
+  const [installing, setInstalling] = useState(false);
+  const [loadingAvail, setLoadingAvail] = useState(false);
+  const [connectingId, setConnectingId] = useState<number | null>(null);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
+  const [disconnectingId, setDisconnectingId] = useState<string | null>(null);
+  const [statusMsg, setStatusMsg] = useState<{ text: string; tone: "info" | "error" } | null>(null);
 
-  const loadData = async () => {
+  const loadAvailableRepos = async (instId: number) => {
+    setSelectedInstId(instId);
+    setLoadingAvail(true);
+    try {
+      const list = await apiFetch<AvailableRepo[]>(`/github/installations/${instId}/repos`);
+      setAvailableRepos(list);
+    } catch (err) {
+      setStatusMsg({
+        text: err instanceof Error ? err.message : "Could not load installation repos",
+        tone: "error",
+      });
+    } finally {
+      setLoadingAvail(false);
+    }
+  };
+
+  const loadData = async (autoLoadRepos = false) => {
     try {
       const [r, inst] = await Promise.all([
         apiFetch<Repository[]>("/repositories"),
@@ -39,79 +63,148 @@ export default function RepositoriesPage() {
       ]);
       setRepos(r);
       setInstallations(inst);
-      if (inst.length > 0 && !selectedInstId) {
-        setSelectedInstId(inst[0].installation_id);
+      if (inst.length > 0) {
+        const targetId = selectedInstId ?? inst[0].installation_id;
+        setSelectedInstId(targetId);
+        if (autoLoadRepos || availableRepos.length === 0) {
+          await loadAvailableRepos(targetId);
+        }
       }
+      return inst;
     } catch (err) {
-      console.error(err);
+      setStatusMsg({
+        text: err instanceof Error ? err.message : "Failed to load repositories",
+        tone: "error",
+      });
+      return [];
+    } finally {
+      setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadData();
+    loadData(true);
   }, []);
 
   const handleInstallGitHubApp = async () => {
+    setInstalling(true);
     try {
       const res = await apiFetch<{ url: string }>("/github/install-url");
       window.open(res.url, "_blank");
     } catch (err) {
-      setStatusMsg(err instanceof Error ? err.message : "Failed to get install URL");
+      setStatusMsg({
+        text: err instanceof Error ? err.message : "Failed to get install URL",
+        tone: "error",
+      });
+    } finally {
+      setInstalling(false);
     }
   };
 
   const handleSyncInstallations = async () => {
-    setStatusMsg("Syncing GitHub App installations...");
+    setSyncing(true);
+    setStatusMsg({ text: "Syncing GitHub App installations...", tone: "info" });
     try {
-      await apiFetch("/github/installations/sync", { method: "POST" });
-      await loadData();
-      setStatusMsg("Installations synced.");
+      const res = await apiFetch<{
+        synced_installations: Array<{ installation_id: number; account_login: string }>;
+      }>("/github/installations/sync", { method: "POST" });
+      if (res.synced_installations.length === 0) {
+        setStatusMsg({
+          text: "No GitHub App installations found for this GitHub account. Click 'Install GitHub App' to select repositories.",
+          tone: "error",
+        });
+      } else {
+        setStatusMsg({
+          text: `Synced ${res.synced_installations.length} installation(s): ${res.synced_installations.map((i) => `@${i.account_login}`).join(", ")}.`,
+          tone: "info",
+        });
+        await loadData(true);
+      }
     } catch (err) {
-      setStatusMsg(err instanceof Error ? err.message : "Sync failed");
+      setStatusMsg({
+        text: err instanceof Error ? err.message : "Sync failed",
+        tone: "error",
+      });
+    } finally {
+      setSyncing(false);
     }
   };
 
   const handleLoadAvailableRepos = async (instId: number) => {
-    setSelectedInstId(instId);
-    try {
-      const list = await apiFetch<AvailableRepo[]>(`/github/installations/${instId}/repos`);
-      setAvailableRepos(list);
-    } catch (err) {
-      setStatusMsg(err instanceof Error ? err.message : "Could not load installation repos");
-    }
+    await loadAvailableRepos(instId);
   };
 
   const handleConnectRepo = async (repo: AvailableRepo) => {
     if (!selectedInstId) return;
+    setConnectingId(repo.github_repo_id);
     try {
       await apiFetch<Repository>("/github/connect", {
         method: "POST",
         body: JSON.stringify({ ...repo, installation_id: selectedInstId }),
       });
-      setStatusMsg(`Connected ${repo.full_name} and started AST + RAG indexing.`);
+      setStatusMsg({
+        text: `Connected ${repo.full_name} and started AST + RAG indexing.`,
+        tone: "info",
+      });
       await loadData();
     } catch (err) {
-      setStatusMsg(err instanceof Error ? err.message : "Failed to connect repository");
+      setStatusMsg({
+        text: err instanceof Error ? err.message : "Failed to connect repository",
+        tone: "error",
+      });
+    } finally {
+      setConnectingId(null);
     }
   };
 
   const handleReindex = async (repoId: string) => {
-    await apiFetch(`/repositories/${repoId}/reindex`, { method: "POST" });
-    setStatusMsg("Historical import & re-indexing queued.");
-    await loadData();
+    setTogglingId(repoId);
+    try {
+      await apiFetch(`/repositories/${repoId}/reindex`, { method: "POST" });
+      setStatusMsg({ text: "Historical import & re-indexing queued.", tone: "info" });
+      await loadData();
+    } catch (err) {
+      setStatusMsg({
+        text: err instanceof Error ? err.message : "Failed to start historical import",
+        tone: "error",
+      });
+    } finally {
+      setTogglingId(null);
+    }
   };
 
   const handleStopImport = async (repoId: string) => {
-    const res = await apiFetch<{ message: string }>(`/repositories/${repoId}/stop-import`, {
-      method: "POST",
-    });
-    setStatusMsg(res.message);
-    await loadData();
+    setTogglingId(repoId);
+    try {
+      const res = await apiFetch<{ message: string }>(`/repositories/${repoId}/stop-import`, {
+        method: "POST",
+      });
+      setStatusMsg({ text: res.message, tone: "info" });
+      await loadData();
+    } catch (err) {
+      setStatusMsg({
+        text: err instanceof Error ? err.message : "Failed to stop import",
+        tone: "error",
+      });
+    } finally {
+      setTogglingId(null);
+    }
   };
 
   const handleDisconnect = async (repoId: string) => {
-    await apiFetch(`/repositories/${repoId}`, { method: "DELETE" });
-    await loadData();
+    setDisconnectingId(repoId);
+    try {
+      await apiFetch(`/repositories/${repoId}`, { method: "DELETE" });
+      setStatusMsg({ text: "Repository disconnected.", tone: "info" });
+      await loadData();
+    } catch (err) {
+      setStatusMsg({
+        text: err instanceof Error ? err.message : "Failed to disconnect repository",
+        tone: "error",
+      });
+    } finally {
+      setDisconnectingId(null);
+    }
   };
 
   return (
@@ -127,24 +220,40 @@ export default function RepositoriesPage() {
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             onClick={handleSyncInstallations}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium px-3.5 py-2 rounded-lg whitespace-nowrap"
+            disabled={syncing}
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-60 text-slate-700 text-sm font-medium px-3.5 py-2 rounded-lg whitespace-nowrap tap-smooth"
           >
-            <RefreshCw className="h-4 w-4 shrink-0" />
-            Sync Installations
+            <RefreshCw className={`h-4 w-4 shrink-0 ${syncing ? "animate-spin" : ""}`} />
+            {syncing ? "Syncing..." : "Sync Installations"}
           </button>
           <button
             onClick={handleInstallGitHubApp}
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg whitespace-nowrap"
+            disabled={installing}
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-medium px-4 py-2 rounded-lg whitespace-nowrap shadow-sm tap-smooth"
           >
-            <Plus className="h-4 w-4 shrink-0" />
+            {installing ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Plus className="h-4 w-4 shrink-0" />}
             Install GitHub App
           </button>
         </div>
       </div>
 
       {statusMsg && (
-        <div className="bg-indigo-50 border border-indigo-200 text-indigo-800 text-sm px-4 py-3 rounded-lg break-words">
-          {statusMsg}
+        <div
+          className={`flex items-start justify-between gap-3 text-sm px-4 py-3 rounded-lg border animate-slide-down break-words ${
+            statusMsg.tone === "error"
+              ? "bg-rose-50 border-rose-200 text-rose-800"
+              : "bg-indigo-50 border-indigo-200 text-indigo-800"
+          }`}
+        >
+          <span>{statusMsg.text}</span>
+          <button
+            type="button"
+            onClick={() => setStatusMsg(null)}
+            className="p-0.5 rounded hover:bg-black/5 shrink-0 tap-smooth"
+            aria-label="Dismiss message"
+          >
+            <X className="h-4 w-4" />
+          </button>
         </div>
       )}
 
@@ -157,10 +266,11 @@ export default function RepositoriesPage() {
                 <button
                   key={inst.id}
                   onClick={() => handleLoadAvailableRepos(inst.installation_id)}
-                  className={`text-xs font-medium px-3 py-1.5 rounded-lg border ${
+                  disabled={loadingAvail}
+                  className={`text-xs font-medium px-3 py-1.5 rounded-lg border tap-smooth ${
                     selectedInstId === inst.installation_id
-                      ? "bg-indigo-600 text-white border-indigo-600"
-                      : "bg-slate-50 text-slate-700 border-slate-200"
+                      ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                      : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300"
                   }`}
                 >
                   @{inst.account_login}
@@ -169,42 +279,59 @@ export default function RepositoriesPage() {
             </div>
           </div>
 
-          {availableRepos.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
-              {availableRepos.map((ar) => (
-                <div
-                  key={ar.github_repo_id}
-                  className="flex items-center justify-between gap-3 border border-slate-200 rounded-lg p-3"
-                >
-                  <div className="min-w-0">
-                    <div className="text-sm font-medium text-slate-900 truncate">{ar.full_name}</div>
-                    <div className="text-xs text-slate-500">
-                      {ar.is_private ? "Private" : "Public"} • {ar.primary_language || "Code"}
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => handleConnectRepo(ar)}
-                    className="text-xs font-medium bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-md shrink-0"
-                  >
-                    Connect
-                  </button>
-                </div>
-              ))}
+          {loadingAvail ? (
+            <div className="flex items-center gap-2 text-xs text-slate-500 py-3">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-600" />
+              Loading available repositories...
             </div>
+          ) : (
+            availableRepos.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1 animate-fade-in">
+                {availableRepos.map((ar) => {
+                  const isConnecting = connectingId === ar.github_repo_id;
+                  return (
+                    <div
+                      key={ar.github_repo_id}
+                      className="flex items-center justify-between gap-3 border border-slate-200 hover:border-slate-300 rounded-lg p-3 transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-sm font-medium text-slate-900 truncate">{ar.full_name}</div>
+                        <div className="text-xs text-slate-500">
+                          {ar.is_private ? "Private" : "Public"} • {ar.primary_language || "Code"}
+                        </div>
+                      </div>
+                      <button
+                        onClick={() => handleConnectRepo(ar)}
+                        disabled={isConnecting}
+                        className="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white px-3 py-1.5 rounded-md shrink-0 tap-smooth"
+                      >
+                        {isConnecting && <Loader2 className="h-3 w-3 animate-spin" />}
+                        {isConnecting ? "Connecting..." : "Connect"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )
           )}
         </div>
       )}
 
       <div className="space-y-3">
         <h2 className="text-lg font-semibold text-slate-900">Active Repositories</h2>
-        {repos.length === 0 ? (
-          <div className="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center text-sm text-slate-500">
+        {loading ? (
+          <RepoCardsSkeleton count={2} />
+        ) : repos.length === 0 ? (
+          <div className="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center text-sm text-slate-500 animate-fade-in">
             No repositories connected yet. Install the GitHub App and sync installations above.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-page-enter">
             {repos.map((repo) => (
-              <div key={repo.id} className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
+              <div
+                key={repo.id}
+                className="bg-white border border-slate-200 hover:border-slate-300 hover:shadow-md hover:-translate-y-0.5 rounded-xl p-4 sm:p-5 shadow-sm transition-all duration-200 ease-out"
+              >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -244,13 +371,15 @@ export default function RepositoriesPage() {
                   <div className="flex items-center gap-3">
                     {(() => {
                       const isImportOn = repo.index_status !== "paused" && repo.index_status !== "failed";
+                      const isBusy = togglingId === repo.id;
                       return (
                         <button
                           type="button"
                           role="switch"
                           aria-checked={isImportOn}
+                          disabled={isBusy}
                           onClick={() => (isImportOn ? handleStopImport(repo.id) : handleReindex(repo.id))}
-                          className="inline-flex items-center gap-2 cursor-pointer"
+                          className="inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 tap-smooth"
                           title={
                             isImportOn
                               ? "Click to stop historical import (future push commits continue)"
@@ -258,10 +387,11 @@ export default function RepositoriesPage() {
                           }
                         >
                           <span
-                            className={`text-[11px] font-semibold ${
+                            className={`text-[11px] font-semibold inline-flex items-center gap-1 ${
                               isImportOn ? "text-emerald-700" : "text-slate-500"
                             }`}
                           >
+                            {isBusy && <Loader2 className="h-3 w-3 animate-spin" />}
                             {isImportOn ? "Import ON" : "Import Stopped"}
                           </span>
                           <span
@@ -282,17 +412,22 @@ export default function RepositoriesPage() {
                       href={repo.html_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-slate-500 hover:text-slate-800 p-1"
+                      className="text-slate-500 hover:text-slate-800 p-1 rounded-md hover:bg-slate-100 tap-smooth"
                       title="Open on GitHub"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                     <button
                       onClick={() => handleDisconnect(repo.id)}
-                      className="text-rose-600 hover:text-rose-700 p-1"
+                      disabled={disconnectingId === repo.id}
+                      className="text-rose-600 hover:text-rose-700 disabled:opacity-50 p-1 rounded-md hover:bg-rose-50 tap-smooth"
                       title="Disconnect"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      {disconnectingId === repo.id ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Trash2 className="h-3.5 w-3.5" />
+                      )}
                     </button>
                   </div>
                 </div>
