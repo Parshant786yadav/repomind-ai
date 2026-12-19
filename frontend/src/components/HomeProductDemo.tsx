@@ -37,7 +37,7 @@ export function HomeProductDemo() {
           <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80" aria-hidden="true" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" aria-hidden="true" />
           <span className="ml-2 text-xs font-mono text-slate-400">
-            Interactive Output Preview • RepoMind AI Workspace
+            Interactive Output Preview • Repostory Workspace
           </span>
         </div>
 
@@ -148,7 +148,7 @@ export function HomeProductDemo() {
 
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
               <span className="text-[11px] text-slate-500">
-                Sample based on RepoMind AI webhook architecture
+                Sample based on Repostory webhook architecture
               </span>
               <button
                 type="button"

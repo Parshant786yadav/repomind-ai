@@ -55,7 +55,7 @@ function SidebarContent({
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <div className="font-semibold text-white tracking-tight truncate">RepoMind AI</div>
+            <div className="font-semibold text-white tracking-tight truncate">Repostory</div>
             <div className="text-xs text-slate-400 truncate">Executive Intelligence</div>
           </div>
         </Link>
@@ -227,7 +227,7 @@ export function Sidebar({ user }: { user: User | null }) {
             <div className="h-7 w-7 rounded-md bg-indigo-600 flex items-center justify-center text-white shrink-0">
               <ShieldCheck className="h-4 w-4" />
             </div>
-            <span className="font-semibold text-sm tracking-tight truncate">RepoMind AI</span>
+            <span className="font-semibold text-sm tracking-tight truncate">Repostory</span>
           </Link>
         </div>
 

@@ -4,7 +4,7 @@ import { LoginClient } from "@/components/LoginClient";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Sign In or Create Workspace",
-  description: "Sign in to your RepoMind AI workspace with GitHub OAuth or work email.",
+  description: "Sign in to your Repostory workspace with GitHub OAuth or work email.",
   path: "/login",
   noIndex: true,
 });

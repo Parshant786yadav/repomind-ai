@@ -78,7 +78,7 @@ def _synthesize_answer(state: ChatGraphState) -> ChatGraphState:
     )
 
     system_prompt = (
-        "You are RepoMind AI, an executive assistant helping non-technical managers, CEOs, and PMs "
+        "You are Repostory, an executive assistant helping non-technical managers, CEOs, and PMs "
         "understand software engineering progress, developer contributions, and codebase behavior.\n"
         "Answer in clear, jargon-free English. Always cite specific commits, files, and line numbers "
         "in evidence_citations whenever you reference code or changes. If the provided context does not "

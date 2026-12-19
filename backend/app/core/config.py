@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     )
 
     # Application
-    APP_NAME: str = "RepoMind AI"
+    APP_NAME: str = "Repostory"
     ENVIRONMENT: Literal["development", "staging", "production"] = "development"
     DEBUG: bool = False
     API_V1_PREFIX: str = "/api/v1"

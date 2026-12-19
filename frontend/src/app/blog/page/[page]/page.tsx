@@ -26,7 +26,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: `GitHub AI & Engineering Intelligence Blog: Page ${pageNum}`,
-    description: `Page ${pageNum} of the RepoMind AI blog covering GitHub commit analysis, AST code intelligence, risk scoring, and executive reporting.`,
+    description: `Page ${pageNum} of the Repostory blog covering GitHub commit analysis, AST code intelligence, risk scoring, and executive reporting.`,
     path: `/blog/page/${pageNum}`,
   });
 }

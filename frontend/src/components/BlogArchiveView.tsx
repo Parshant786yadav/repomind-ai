@@ -29,7 +29,7 @@ export function BlogArchiveView({ page }: { page: number }) {
             {BLOG_POSTS.length} Engineering &amp; AI Guides
           </div>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
-            RepoMind AI Blog{page > 1 ? `: Page ${page}` : ""}
+            Repostory Blog{page > 1 ? `: Page ${page}` : ""}
           </h1>
           <p className="text-slate-600 text-base">
             Guides, tutorials, and architecture insights on AI GitHub commit analysis, plain-English code change explanations, AST + RAG codebase intelligence, and executive engineering reporting.

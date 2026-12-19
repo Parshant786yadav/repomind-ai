@@ -23,13 +23,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "RepoMind AI: AI GitHub Commit Analyzer & Code Intelligence",
-    template: "%s | RepoMind AI",
+    default: "Repostory: AI GitHub Commit Analyzer & Code Intelligence",
+    template: "%s | Repostory",
   },
   description:
     "AI GitHub commit analyzer and repository intelligence platform that explains commits, code changes, and developer progress in plain English with file and line evidence.",
   applicationName: SITE_NAME,
-  authors: [{ name: "RepoMind AI Engineering Team", url: `${SITE_URL}/about` }],
+  authors: [{ name: "Repostory Engineering Team", url: `${SITE_URL}/about` }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "Developer Tools",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "RepoMind AI: Plain-English GitHub Commit Analyzer and Repository Intelligence",
+        alt: "Repostory: Plain-English GitHub Commit Analyzer and Repository Intelligence",
       },
     ],
   },

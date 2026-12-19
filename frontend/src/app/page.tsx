@@ -29,10 +29,10 @@ import {
 
 export const metadata: Metadata = buildPageMetadata({
   title: {
-    absolute: "RepoMind AI: AI GitHub Commit Analyzer & Repository Intelligence",
+    absolute: "Repostory: AI GitHub Commit Analyzer & Repository Intelligence",
   },
   description:
-    "RepoMind AI is an AI GitHub commit analyzer that explains commits, code changes, developer contributions, and release risks in plain business English with file and line evidence.",
+    "Repostory is an AI GitHub commit analyzer that explains commits, code changes, developer contributions, and release risks in plain business English with file and line evidence.",
   path: "/",
   keywords: [
     "AI GitHub commit analyzer",
@@ -101,14 +101,14 @@ const CORE_SOLUTIONS = [
 
 const HOME_FAQS = [
   {
-    question: "How does RepoMind AI explain GitHub commits without hallucinating?",
+    question: "How does Repostory explain GitHub commits without hallucinating?",
     answer:
-      "RepoMind AI does not rely on commit titles alone. It parses your repository into semantic functions, classes, and import dependencies using Tree-sitter AST, indexes them in Qdrant with organization_id isolation, and validates AI-generated file_path citations against actual commit files and RAG context using Langfuse grounding checks.",
+      "Repostory does not rely on commit titles alone. It parses your repository into semantic functions, classes, and import dependencies using Tree-sitter AST, indexes them in Qdrant with organization_id isolation, and validates AI-generated file_path citations against actual commit files and RAG context using Langfuse grounding checks.",
   },
   {
     question: "Is it safe to connect private GitHub repositories?",
     answer:
-      "Yes. RepoMind AI connects through a scoped GitHub App rather than broad Personal Access Tokens. You choose the exact public or private repositories to share. OAuth tokens are encrypted at rest with Fernet, installation tokens expire every hour, incoming webhooks are verified via HMAC-SHA256, and database plus vector queries enforce strict organization_id tenant isolation.",
+      "Yes. Repostory connects through a scoped GitHub App rather than broad Personal Access Tokens. You choose the exact public or private repositories to share. OAuth tokens are encrypted at rest with Fernet, installation tokens expire every hour, incoming webhooks are verified via HMAC-SHA256, and database plus vector queries enforce strict organization_id tenant isolation.",
   },
   {
     question: "Which programming languages and LLM providers are supported?",
@@ -116,19 +116,19 @@ const HOME_FAQS = [
       "Tree-sitter AST symbol parsing supports Python (.py), TypeScript (.ts, .tsx), JavaScript (.js, .jsx), and Go (.go). For synthesis and embeddings, the platform supports OpenAI, Google Gemini, and Groq models.",
   },
   {
-    question: "How does RepoMind AI avoid wasting AI tokens on years of old commit history?",
+    question: "How does Repostory avoid wasting AI tokens on years of old commit history?",
     answer:
-      "When you connect a repository, RepoMind AI imports only the last 15 days of commits by default while indexing current source files into Qdrant. You can pause or resume historical importing anytime via the Import ON / Stopped toggle while future push webhooks continue automatically.",
+      "When you connect a repository, Repostory imports only the last 15 days of commits by default while indexing current source files into Qdrant. You can pause or resume historical importing anytime via the Import ON / Stopped toggle while future push webhooks continue automatically.",
   },
   {
     question: "How is developer activity measured without micromanagement?",
     answer:
-      "RepoMind AI tracks verified GitHub commit attribution, signature status, code changes, and functional focus areas (such as Checkout Reliability or Auth Security). It translates engineering output into capabilities delivered rather than invasive screen tracking or keystroke monitoring.",
+      "Repostory tracks verified GitHub commit attribution, signature status, code changes, and functional focus areas (such as Checkout Reliability or Auth Security). It translates engineering output into capabilities delivered rather than invasive screen tracking or keystroke monitoring.",
   },
   {
-    question: "Does RepoMind AI replace pull request reviews for engineers?",
+    question: "Does Repostory replace pull request reviews for engineers?",
     answer:
-      "No. Engineers still review line-by-line PR diffs in GitHub. RepoMind AI solves the visibility gap for non-technical founders, CEOs, and product managers who need clear daily progress, risk alerts, and evidence-backed answers without interrupting developers.",
+      "No. Engineers still review line-by-line PR diffs in GitHub. Repostory solves the visibility gap for non-technical founders, CEOs, and product managers who need clear daily progress, risk alerts, and evidence-backed answers without interrupting developers.",
   },
 ];
 
@@ -152,7 +152,7 @@ export default function HomePage() {
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-            RepoMind AI turns GitHub commits into simple explanations, developer activity updates, and business impact insights.
+            Repostory turns GitHub commits into simple explanations, developer activity updates, and business impact insights.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
@@ -204,7 +204,7 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
             <div className="text-center max-w-3xl mx-auto space-y-3">
               <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                Inside the RepoMind AI Platform
+                Inside the Repostory Platform
               </h2>
               <p className="text-sm sm:text-base text-slate-300">
                 Built directly around the workflows non-technical leaders use every day: executive overviews, plain-English commit cards, verified contributor charts, AI chat, and automated reports.
@@ -215,8 +215,8 @@ export default function HomePage() {
               <figure className="bg-slate-900 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 rounded-2xl p-3 sm:p-4 space-y-3 transition-all duration-300 ease-out">
                 <div className="overflow-hidden rounded-xl border border-slate-800">
                   <Image
-                    src="/images/repomind-dashboard-overview.png"
-                    alt="RepoMind AI Executive Overview dashboard showing connected repositories, analyzed commits, developer work comparison bar chart, and combined engineering summary"
+                    src="/images/repostory-dashboard-overview.png"
+                    alt="Repostory Executive Overview dashboard showing connected repositories, analyzed commits, developer work comparison bar chart, and combined engineering summary"
                     width={1280}
                     height={760}
                     priority
@@ -231,8 +231,8 @@ export default function HomePage() {
               <figure className="bg-slate-900 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 rounded-2xl p-3 sm:p-4 space-y-3 transition-all duration-300 ease-out">
                 <div className="overflow-hidden rounded-xl border border-slate-800">
                   <Image
-                    src="/images/repomind-commit-analysis.png"
-                    alt="RepoMind AI commit insight card translating a GitHub commit into plain English with business impact, risk level badge, and verified file and line citations"
+                    src="/images/repostory-commit-analysis.png"
+                    alt="Repostory commit insight card translating a GitHub commit into plain English with business impact, risk level badge, and verified file and line citations"
                     width={1200}
                     height={740}
                     loading="lazy"
@@ -248,8 +248,8 @@ export default function HomePage() {
             <figure className="bg-slate-900 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 rounded-2xl p-3 sm:p-4 space-y-3 transition-all duration-300 ease-out">
               <div className="overflow-hidden rounded-xl border border-slate-800">
                 <Image
-                  src="/images/repomind-ai-chat-reports.png"
-                  alt="RepoMind AI Executive AI Chat answering codebase questions with file citations alongside an automated weekly executive engineering report"
+                  src="/images/repostory-ai-chat-reports.png"
+                  alt="Repostory Executive AI Chat answering codebase questions with file citations alongside an automated weekly executive engineering report"
                   width={1200}
                   height={740}
                   loading="lazy"
@@ -270,7 +270,7 @@ export default function HomePage() {
               Dedicated Intelligence for Every Engineering Visibility Problem
             </h2>
             <p className="text-sm sm:text-base text-slate-300">
-              Explore how each module in RepoMind AI works from GitHub push ingestion to evidence-verified reporting.
+              Explore how each module in Repostory works from GitHub push ingestion to evidence-verified reporting.
             </p>
           </div>
 
@@ -332,7 +332,7 @@ export default function HomePage() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="max-w-2xl space-y-2">
                 <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                  How RepoMind AI Turns Commits Into Clarity
+                  How Repostory Turns Commits Into Clarity
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300">
                   A deterministic 4-stage pipeline combining GitHub Apps, Tree-sitter AST parsing, Qdrant vector search, and LangGraph orchestration.
@@ -349,8 +349,8 @@ export default function HomePage() {
 
             <div className="overflow-hidden rounded-2xl border border-slate-800 hover:border-slate-700 bg-slate-950 p-2 sm:p-3 transition-colors duration-300">
               <Image
-                src="/images/repomind-architecture-pipeline.png"
-                alt="Four-stage RepoMind AI technical pipeline: GitHub App and HMAC webhooks, Tree-sitter AST parser, Qdrant multi-tenant RAG index, and LangGraph plus Langfuse evidence verification"
+                src="/images/repostory-architecture-pipeline.png"
+                alt="Four-stage Repostory technical pipeline: GitHub App and HMAC webhooks, Tree-sitter AST parser, Qdrant multi-tenant RAG index, and LangGraph plus Langfuse evidence verification"
                 width={1280}
                 height={620}
                 loading="lazy"

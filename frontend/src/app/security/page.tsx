@@ -17,7 +17,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Security & Multi-Tenant Architecture: Private Repo Protection",
   description:
-    "How RepoMind AI protects private GitHub repositories: scoped GitHub App OAuth, Fernet token encryption, HMAC-SHA256 webhooks, and strict organization_id tenant isolation.",
+    "How Repostory protects private GitHub repositories: scoped GitHub App OAuth, Fernet token encryption, HMAC-SHA256 webhooks, and strict organization_id tenant isolation.",
   path: "/security",
   keywords: [
     "GitHub AI security",
@@ -77,7 +77,7 @@ export default function SecurityPage() {
             Designed for Private Repositories and Multi-Tenant Isolation
           </h1>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            Connecting source code to an AI platform requires verifiable architectural guarantees. Below is the exact security model implemented in RepoMind AI across GitHub authentication, storage, vector retrieval, and webhooks.
+            Connecting source code to an AI platform requires verifiable architectural guarantees. Below is the exact security model implemented in Repostory across GitHub authentication, storage, vector retrieval, and webhooks.
           </p>
         </header>
 

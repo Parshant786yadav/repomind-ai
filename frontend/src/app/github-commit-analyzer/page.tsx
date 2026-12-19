@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "GitHub Commit Analyzer: Plain-English Push & Diff Intelligence",
   description:
-    "Analyze every GitHub commit automatically with RepoMind AI. Turn push webhooks and code diffs into plain-English summaries, capabilities, and line-level evidence.",
+    "Analyze every GitHub commit automatically with Repostory. Turn push webhooks and code diffs into plain-English summaries, capabilities, and line-level evidence.",
   path: "/github-commit-analyzer",
   keywords: [
     "GitHub commit analyzer",
@@ -35,23 +35,23 @@ export const metadata: Metadata = buildPageMetadata({
     "GitHub push webhook analyzer",
     "automatic commit summary",
   ],
-  image: "/images/repomind-commit-analysis.png",
-  imageAlt: "RepoMind AI GitHub Commit Analyzer card displaying plain-English summary and verified file citations",
+  image: "/images/repostory-commit-analysis.png",
+  imageAlt: "Repostory GitHub Commit Analyzer card displaying plain-English summary and verified file citations",
 });
 
 const FAQS = [
   {
     question: "How quickly are new GitHub commits analyzed after a push?",
     answer:
-      "Each git push fires a GitHub webhook to RepoMind AI. After verifying the X-Hub-Signature-256 HMAC header and checking X-GitHub-Delivery idempotency, Celery workers parse modified files and run the LangGraph commit analyzer automatically.",
+      "Each git push fires a GitHub webhook to Repostory. After verifying the X-Hub-Signature-256 HMAC header and checking X-GitHub-Delivery idempotency, Celery workers parse modified files and run the LangGraph commit analyzer automatically.",
   },
   {
     question: "What happens when I connect an older repository with thousands of commits?",
     answer:
-      "RepoMind AI caps the initial historical import to the last 15 days of commits while indexing the current codebase into Qdrant. You can pause or resume historical importing anytime via the Import ON / Import Stopped toggle without affecting live future pushes.",
+      "Repostory caps the initial historical import to the last 15 days of commits while indexing the current codebase into Qdrant. You can pause or resume historical importing anytime via the Import ON / Import Stopped toggle without affecting live future pushes.",
   },
   {
-    question: "How does RepoMind AI verify who authored each commit?",
+    question: "How does Repostory verify who authored each commit?",
     answer:
       "Commit ingestion stores GitHub author login, display metadata, and commit signature verification status (verified_signature) directly from GitHub API commit payloads.",
   },
@@ -62,9 +62,9 @@ export default function GitHubCommitAnalyzerPage() {
     <div className="min-h-screen bg-slate-950 text-white flex flex-col">
       <JsonLd
         data={buildSoftwareApplicationJsonLd({
-          name: "RepoMind AI GitHub Commit Analyzer",
+          name: "Repostory GitHub Commit Analyzer",
           url: `${SITE_URL}/github-commit-analyzer`,
-          screenshot: `${SITE_URL}/images/repomind-commit-analysis.png`,
+          screenshot: `${SITE_URL}/images/repostory-commit-analysis.png`,
           description:
             "Automated GitHub commit analyzer that processes push webhooks and explains every code change in plain English with file and line evidence.",
         })}
@@ -85,7 +85,7 @@ export default function GitHubCommitAnalyzerPage() {
               GitHub Commit Analyzer Built for Clarity, Not Raw Diffs
             </h1>
             <p className="text-base text-slate-300 leading-relaxed">
-              Raw commit messages like &ldquo;fix race condition&rdquo; or &ldquo;wip cleanup&rdquo; leave managers guessing. RepoMind AI listens to verified GitHub push webhooks, combines diffs with surrounding AST context, and produces structured plain-English commit briefings backed by file and line citations.
+              Raw commit messages like &ldquo;fix race condition&rdquo; or &ldquo;wip cleanup&rdquo; leave managers guessing. Repostory listens to verified GitHub push webhooks, combines diffs with surrounding AST context, and produces structured plain-English commit briefings backed by file and line citations.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
@@ -106,8 +106,8 @@ export default function GitHubCommitAnalyzerPage() {
 
           <figure className="bg-slate-900 border border-slate-800 rounded-2xl p-3">
             <Image
-              src="/images/repomind-commit-analysis.png"
-              alt="RepoMind AI Commit Insights card showing plain-English summary, business impact, risk level, and verified file citations"
+              src="/images/repostory-commit-analysis.png"
+              alt="Repostory Commit Insights card showing plain-English summary, business impact, risk level, and verified file citations"
               width={1200}
               height={740}
               priority
@@ -153,7 +153,7 @@ export default function GitHubCommitAnalyzerPage() {
               </p>
             </div>
             <div className="bg-slate-950 border border-indigo-800/50 rounded-xl p-5 space-y-2">
-              <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400">RepoMind AI Output</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400">Repostory Output</div>
               <ul className="space-y-2 text-slate-300 text-xs">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />

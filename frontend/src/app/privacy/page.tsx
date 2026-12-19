@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How RepoMind AI protects your GitHub repositories, encrypts OAuth tokens, isolates multi-tenant data, and supports access revocation.",
+    "How Repostory protects your GitHub repositories, encrypts OAuth tokens, isolates multi-tenant data, and supports access revocation.",
   path: "/privacy",
 });
 
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-slate-900">1. Repository Access &amp; Scoped Permissions</h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            RepoMind AI accesses only the public or private GitHub repositories you explicitly authorize through the RepoMind GitHub App installation. Short-lived 1-hour installation tokens are minted using RS256 App keys, and OAuth tokens are encrypted at rest using Fernet (`ENCRYPTION_KEY`).
+            Repostory accesses only the public or private GitHub repositories you explicitly authorize through the Repostory GitHub App installation. Short-lived 1-hour installation tokens are minted using RS256 App keys, and OAuth tokens are encrypted at rest using Fernet (`ENCRYPTION_KEY`).
           </p>
         </section>
 
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-slate-900">3. Data Usage &amp; Revocation</h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            We never sell your source code, repository embeddings, or commit metadata. You may pause historical imports, disconnect individual repositories inside your dashboard, or revoke the RepoMind GitHub App directly from your GitHub account or organization settings at any time.
+            We never sell your source code, repository embeddings, or commit metadata. You may pause historical imports, disconnect individual repositories inside your dashboard, or revoke the Repostory GitHub App directly from your GitHub account or organization settings at any time.
           </p>
         </section>
 
@@ -53,8 +53,8 @@ export default function PrivacyPage() {
               Security &amp; Multi-Tenancy Architecture
             </Link>{" "}
             or email privacy questions to{" "}
-            <a href="mailto:support@repomind.ai" className="text-indigo-600 hover:underline font-medium">
-              support@repomind.ai
+            <a href="mailto:support@repostory.ai" className="text-indigo-600 hover:underline font-medium">
+              support@repostory.ai
             </a>
             .
           </p>

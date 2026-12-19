@@ -23,7 +23,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "AI Codebase Intelligence: Tree-sitter AST, Qdrant RAG & AI Chat",
   description:
-    "Explore AI codebase understanding with RepoMind AI. Parse Python, TypeScript, JavaScript, and Go with Tree-sitter AST, search Qdrant RAG, and chat with repository history.",
+    "Explore AI codebase understanding with Repostory. Parse Python, TypeScript, JavaScript, and Go with Tree-sitter AST, search Qdrant RAG, and chat with repository history.",
   path: "/codebase-intelligence",
   keywords: [
     "AI codebase understanding",
@@ -32,8 +32,8 @@ export const metadata: Metadata = buildPageMetadata({
     "AI chat with GitHub repository",
     "Tree-sitter Qdrant codebase search",
   ],
-  image: "/images/repomind-architecture-pipeline.png",
-  imageAlt: "RepoMind AI AST parsing, Qdrant vector RAG, and LangGraph orchestration architecture",
+  image: "/images/repostory-architecture-pipeline.png",
+  imageAlt: "Repostory AST parsing, Qdrant vector RAG, and LangGraph orchestration architecture",
 });
 
 const FAQS = [
@@ -54,9 +54,9 @@ export default function CodebaseIntelligencePage() {
     <div className="min-h-screen bg-slate-950 text-white flex flex-col">
       <JsonLd
         data={buildSoftwareApplicationJsonLd({
-          name: "RepoMind AI Codebase Intelligence",
+          name: "Repostory Codebase Intelligence",
           url: `${SITE_URL}/codebase-intelligence`,
-          screenshot: `${SITE_URL}/images/repomind-architecture-pipeline.png`,
+          screenshot: `${SITE_URL}/images/repostory-architecture-pipeline.png`,
           description:
             "AI codebase understanding platform combining Tree-sitter AST symbol extraction, organization-isolated Qdrant RAG, and conversational Executive AI Chat.",
         })}
@@ -76,7 +76,7 @@ export default function CodebaseIntelligencePage() {
             AI Codebase Understanding Backed by Real Architecture Context
           </h1>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            True repository intelligence requires knowing how files connect, not just scanning isolated lines. RepoMind AI builds an incremental AST symbol graph in Qdrant and pairs it with Executive AI Chat so leaders can ask questions about architecture, history, and ownership anytime.
+            True repository intelligence requires knowing how files connect, not just scanning isolated lines. Repostory builds an incremental AST symbol graph in Qdrant and pairs it with Executive AI Chat so leaders can ask questions about architecture, history, and ownership anytime.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
@@ -97,8 +97,8 @@ export default function CodebaseIntelligencePage() {
 
         <figure className="bg-slate-900 border border-slate-800 rounded-2xl p-3">
           <Image
-            src="/images/repomind-architecture-pipeline.png"
-            alt="RepoMind AI codebase intelligence pipeline connecting GitHub webhooks, Tree-sitter AST parsing, Qdrant vector RAG, and LangGraph verification"
+            src="/images/repostory-architecture-pipeline.png"
+            alt="Repostory codebase intelligence pipeline connecting GitHub webhooks, Tree-sitter AST parsing, Qdrant vector RAG, and LangGraph verification"
             width={1280}
             height={620}
             priority

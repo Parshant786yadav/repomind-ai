@@ -10,13 +10,13 @@ import { buildArticleJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Technical Case Studies & Architecture Benchmarks",
   description:
-    "Original RepoMind AI technical case studies and verifiable architectural benchmarks: 15-day commit sync windows, Tree-sitter AST vs text splitting, and Langfuse citation grounding.",
+    "Original Repostory technical case studies and verifiable architectural benchmarks: 15-day commit sync windows, Tree-sitter AST vs text splitting, and Langfuse citation grounding.",
   path: "/case-studies",
   keywords: [
     "AST vs text chunking benchmark",
     "GitHub AI token optimization case study",
     "Langfuse citation grounding",
-    "RepoMind AI technical benchmarks",
+    "Repostory technical benchmarks",
   ],
 });
 
@@ -26,13 +26,13 @@ export default function CaseStudiesPage() {
       <JsonLd
         data={buildArticleJsonLd({
           type: "TechArticle",
-          title: "RepoMind AI Technical Case Studies & Architecture Analyses",
+          title: "Repostory Technical Case Studies & Architecture Analyses",
           description:
-            "Verified engineering analyses of RepoMind AI's 15-day commit sync window, Tree-sitter AST semantic chunking, and Langfuse citation validation.",
+            "Verified engineering analyses of Repostory's 15-day commit sync window, Tree-sitter AST semantic chunking, and Langfuse citation validation.",
           path: "/case-studies",
           publishedAt: "2026-12-10",
           modifiedAt: "2026-12-19",
-          author: "RepoMind AI Engineering Team",
+          author: "Repostory Engineering Team",
           category: "Technical Benchmarks",
         })}
       />
@@ -50,7 +50,7 @@ export default function CaseStudiesPage() {
             Technical Case Studies &amp; Architectural Benchmarks
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Transparent engineering analyses grounded directly in RepoMind AI&apos;s production pipeline, explaining the architectural trade-offs that control LLM token cost, preserve context boundaries, and verify citation accuracy.
+            Transparent engineering analyses grounded directly in Repostory&apos;s production pipeline, explaining the architectural trade-offs that control LLM token cost, preserve context boundaries, and verify citation accuracy.
           </p>
         </header>
 
@@ -71,7 +71,7 @@ export default function CaseStudiesPage() {
             <strong>Problem:</strong> Mature repositories frequently contain 2,000+ historical commits. Running multi-node LLM analysis over years of legacy commits during onboarding inflates token spend, saturates worker queues, and adds noise to executive summaries focused on current delivery.
           </p>
           <p className="text-sm text-slate-700 leading-relaxed">
-            <strong>Implemented Solution:</strong> RepoMind AI decouples <em>codebase structural awareness</em> from <em>commit timeline ingestion</em>. On repository connection, `RepositoryIndexer` parses and embeds current source files into Qdrant using Tree-sitter AST, while commit analysis imports only the trailing 15 days (plus pause/resume control via `/stop-import`), leaving all future GitHub `push` webhooks incremental and real-time.
+            <strong>Implemented Solution:</strong> Repostory decouples <em>codebase structural awareness</em> from <em>commit timeline ingestion</em>. On repository connection, `RepositoryIndexer` parses and embeds current source files into Qdrant using Tree-sitter AST, while commit analysis imports only the trailing 15 days (plus pause/resume control via `/stop-import`), leaving all future GitHub `push` webhooks incremental and real-time.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
@@ -106,7 +106,7 @@ export default function CaseStudiesPage() {
             <strong>Problem:</strong> Fixed-size character chunking splits functions across arbitrary boundaries, stripping function signatures, class context, and module `import` declarations, causing retrieval to miss callers and dependencies.
           </p>
           <p className="text-sm text-slate-700 leading-relaxed">
-            <strong>Implemented Solution:</strong> RepoMind AI uses native `tree-sitter` grammars for Python, JavaScript, TypeScript, TSX, and Go to emit whole semantic units (`function`, `class`, `method`, `interface`, `type`) tagged with `file_path`, exact `line_start`–`line_end`, SHA-256 `content_hash`, and module `imports`. During commit analysis, Qdrant retrieves the top 6 semantically aligned symbols strictly filtered by `organization_id` and `repository_id`.
+            <strong>Implemented Solution:</strong> Repostory uses native `tree-sitter` grammars for Python, JavaScript, TypeScript, TSX, and Go to emit whole semantic units (`function`, `class`, `method`, `interface`, `type`) tagged with `file_path`, exact `line_start`–`line_end`, SHA-256 `content_hash`, and module `imports`. During commit analysis, Qdrant retrieves the top 6 semantically aligned symbols strictly filtered by `organization_id` and `repository_id`.
           </p>
           <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 text-xs sm:text-sm text-emerald-950 flex items-start gap-2.5">
             <FileCode2 className="h-5 w-5 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
@@ -153,7 +153,7 @@ export default function CaseStudiesPage() {
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               Explore Further
             </div>
-            <h2 className="text-xl font-bold">Compare RepoMind AI against traditional approaches</h2>
+            <h2 className="text-xl font-bold">Compare Repostory against traditional approaches</h2>
           </div>
           <Link href="/compare" className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shrink-0">
             View Comparisons <ArrowRight className="h-4 w-4" aria-hidden="true" />

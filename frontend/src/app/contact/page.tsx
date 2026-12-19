@@ -10,12 +10,12 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact & Enterprise Support",
   description:
-    "Contact the RepoMind AI team for GitHub organization onboarding, self-hosted AWS ECS Fargate deployments, security reviews, and product demos.",
+    "Contact the Repostory team for GitHub organization onboarding, self-hosted AWS ECS Fargate deployments, security reviews, and product demos.",
   path: "/contact",
   keywords: [
-    "contact RepoMind AI",
+    "contact Repostory",
     "GitHub AI enterprise support",
-    "AWS ECS RepoMind deployment",
+    "AWS ECS Repostory deployment",
   ],
 });
 
@@ -42,8 +42,8 @@ export default function ContactPage() {
               <Mail className="h-5 w-5 text-indigo-600" aria-hidden="true" />
               <h2 className="font-semibold text-sm text-slate-900">Email Support</h2>
               <p className="text-xs text-slate-500">
-                <a href="mailto:support@repomind.ai" className="text-indigo-600 hover:underline">
-                  support@repomind.ai
+                <a href="mailto:support@repostory.ai" className="text-indigo-600 hover:underline">
+                  support@repostory.ai
                 </a>
               </p>
             </div>

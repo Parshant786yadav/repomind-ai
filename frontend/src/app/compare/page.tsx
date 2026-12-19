@@ -8,12 +8,12 @@ import { COMPARISONS } from "@/lib/comparisons";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Compare RepoMind AI: vs. Raw GitHub, Diff Summarizers & Analytics",
+  title: "Compare Repostory: vs. Raw GitHub, Diff Summarizers & Analytics",
   description:
-    "Objective comparisons showing how RepoMind AI differs from reading raw GitHub PRs, shallow diff wrappers, and traditional developer analytics tools.",
+    "Objective comparisons showing how Repostory differs from reading raw GitHub PRs, shallow diff wrappers, and traditional developer analytics tools.",
   path: "/compare",
   keywords: [
-    "RepoMind AI comparison",
+    "Repostory comparison",
     "GitHub repository analyzer comparison",
     "AI commit summarizer vs AST RAG",
   ],
@@ -33,10 +33,10 @@ export default function CompareIndexPage() {
             Platform Comparisons
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
-            How RepoMind AI Compares
+            How Repostory Compares
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Clear, balanced evaluations explaining when RepoMind AI is the right fit versus developer PR workflows, shallow commit wrappers, and traditional metrics tools.
+            Clear, balanced evaluations explaining when Repostory is the right fit versus developer PR workflows, shallow commit wrappers, and traditional metrics tools.
           </p>
         </header>
 

@@ -31,7 +31,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-12-18",
     updatedAt: "2026-12-19",
     readTime: "6 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/github-commit-analyzer", label: "Explore GitHub Commit Analyzer" },
     sections: [
       {
@@ -42,9 +42,9 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: "How RepoMind AI Translates Code Into Business Impact",
+        heading: "How Repostory Translates Code Into Business Impact",
         paragraphs: [
-          "Instead of summarizing only the commit title, RepoMind AI parses your repository with Tree-sitter AST analysis and retrieves related functions from Qdrant vector RAG. That means the AI understands how a small change in one file affects billing, login security, or user experience across the product.",
+          "Instead of summarizing only the commit title, Repostory parses your repository with Tree-sitter AST analysis and retrieves related functions from Qdrant vector RAG. That means the AI understands how a small change in one file affects billing, login security, or user experience across the product.",
           "Every explanation includes verifiable evidence, exact commit references, file paths, and line numbers, so leaders can trust what is reported without guessing.",
         ],
       },
@@ -59,7 +59,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["GitHub repository analyzer", "AI codebase understanding", "GitHub commit summarizer"],
     publishedAt: "2026-12-16",
     readTime: "7 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/codebase-intelligence", label: "Explore AI Codebase Intelligence" },
     sections: [
       {
@@ -86,7 +86,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["AI code change explanation", "explain GitHub commits", "GitHub webhook AI"],
     publishedAt: "2026-12-14",
     readTime: "5 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/code-change-explainer", label: "Explore AI Code Change Explainer" },
     sections: [
       {
@@ -113,7 +113,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["AI codebase understanding", "Tree-sitter AST", "Qdrant RAG code search"],
     publishedAt: "2026-12-12",
     readTime: "8 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/codebase-intelligence", label: "Explore AI Codebase Intelligence" },
     sections: [
       {
@@ -140,14 +140,14 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["AI software development reporting", "weekly engineering report", "developer activity reporting tool"],
     publishedAt: "2026-12-10",
     readTime: "5 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/developer-activity-reports", label: "Explore Developer Activity Reports" },
     sections: [
       {
         heading: "From 40 Commits to One Executive Brief",
         paragraphs: [
           "CEOs don't want to read 40 separate commit summaries at the end of the day. They want one synthesized brief: what features shipped, which customer bugs were resolved, who drove each initiative, and whether any high-risk changes need attention.",
-          "RepoMind AI combines daily and weekly commits into a single cohesive narrative plus per-developer contribution summaries and risk alerts.",
+          "Repostory combines daily and weekly commits into a single cohesive narrative plus per-developer contribution summaries and risk alerts.",
         ],
       },
     ],
@@ -161,7 +161,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["GitHub App OAuth", "GitHub security", "private repository AI security"],
     publishedAt: "2026-12-08",
     readTime: "6 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/github-commit-analyzer", label: "Explore GitHub Commit Analyzer" },
     sections: [
       {
@@ -182,13 +182,13 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["developer activity reporting tool", "verified GitHub commits", "fair engineering metrics"],
     publishedAt: "2026-12-06",
     readTime: "6 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/developer-activity-reports", label: "Explore Developer Activity Reports" },
     sections: [
       {
         heading: "Focus on Outcomes, Not Keystrokes",
         paragraphs: [
-          "Great engineering leaders measure what shipped and what problems were solved, not mouse clicks. Using verified GitHub commit metadata, RepoMind AI highlights each developer's focus areas (such as Payment Checkout, Mobile UI, or API Performance) and their real business impact.",
+          "Great engineering leaders measure what shipped and what problems were solved, not mouse clicks. Using verified GitHub commit metadata, Repostory highlights each developer's focus areas (such as Payment Checkout, Mobile UI, or API Performance) and their real business impact.",
         ],
       },
     ],
@@ -202,13 +202,13 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["AI chat with GitHub repo", "ask questions about codebase", "RAG codebase chat"],
     publishedAt: "2026-12-04",
     readTime: "5 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/codebase-intelligence", label: "Explore AI Codebase Intelligence" },
     sections: [
       {
         heading: "Instant Answers Backed by Evidence",
         paragraphs: [
-          "Instead of pinging senior engineers to ask why a feature behaves a certain way or who fixed a billing bug last Tuesday, managers can ask RepoMind Executive AI Chat directly and receive plain-English answers with clickable file and line citations.",
+          "Instead of pinging senior engineers to ask why a feature behaves a certain way or who fixed a billing bug last Tuesday, managers can ask Repostory Executive AI Chat directly and receive plain-English answers with clickable file and line citations.",
         ],
       },
     ],
@@ -222,7 +222,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["GitHub AI cost optimization", "LLM token optimization", "incremental code indexing"],
     publishedAt: "2026-12-02",
     readTime: "5 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/github-commit-analyzer", label: "Explore GitHub Commit Analyzer" },
     sections: [
       {
@@ -242,7 +242,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["GitHub code impact analysis", "code impact analysis", "release risk scoring"],
     publishedAt: "2026-11-29",
     readTime: "6 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/repository-impact-analysis", label: "Explore Code Impact Analysis" },
     sections: [
       {
@@ -257,18 +257,18 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "langfuse-observability-and-evidence-grounding-in-code-ai",
     title: "Preventing AI Hallucinations in Code Analysis with Langfuse & Grounding Checks",
     description:
-      "How RepoMind AI verifies every file and line citation against real commits and logs quality scores to Langfuse.",
+      "How Repostory verifies every file and line citation against real commits and logs quality scores to Langfuse.",
     category: "AI Evaluation",
     keywords: ["Langfuse evaluation", "prevent AI hallucinations in code", "evidence-grounded AI"],
     publishedAt: "2026-11-25",
     readTime: "7 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/repository-impact-analysis", label: "Explore Code Impact Analysis" },
     sections: [
       {
         heading: "Trust Requires Verification",
         paragraphs: [
-          "An AI summary is only useful if it is truthful. RepoMind AI's LangGraph pipeline includes an evaluation node that cross-checks every cited file path against the actual commit diff and RAG context, logging an evidence-grounding score to Langfuse.",
+          "An AI summary is only useful if it is truthful. Repostory's LangGraph pipeline includes an evaluation node that cross-checks every cited file path against the actual commit diff and RAG context, logging an evidence-grounding score to Langfuse.",
         ],
       },
     ],
@@ -282,13 +282,13 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["non-technical founder GitHub", "track software progress on GitHub", "GitHub for founders"],
     publishedAt: "2026-11-20",
     readTime: "6 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/developer-activity-reports", label: "Explore Developer Activity Reports" },
     sections: [
       {
         heading: "Bridge the Communication Gap Without Micromanaging",
         paragraphs: [
-          "Non-technical founders often feel blind between sprint demos. Connecting your GitHub repository to RepoMind AI gives you a daily window into real progress, what was built, why it matters, and who built it, without ever opening a code editor.",
+          "Non-technical founders often feel blind between sprint demos. Connecting your GitHub repository to Repostory gives you a daily window into real progress, what was built, why it matters, and who built it, without ever opening a code editor.",
         ],
       },
     ],
@@ -302,7 +302,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["GitHub commit summarizer", "weekly engineering summary", "AI software development reporting"],
     publishedAt: "2026-12-17",
     readTime: "6 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/developer-activity-reports", label: "Explore Developer Activity Reports" },
     sections: [
       {
@@ -314,7 +314,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Setting Up Automated Weekly Digests",
         paragraphs: [
-          "After connecting your organization's repositories via the RepoMind GitHub App, every push is summarized as it arrives. In the Reports workspace, Celery Beat or one-click generation synthesizes those commit analyses into Key Highlights, Bugs Fixed, Contributor Focus Areas, and Risk Alerts.",
+          "After connecting your organization's repositories via the Repostory GitHub App, every push is summarized as it arrives. In the Reports workspace, Celery Beat or one-click generation synthesizes those commit analyses into Key Highlights, Bugs Fixed, Contributor Focus Areas, and Risk Alerts.",
         ],
       },
     ],
@@ -328,7 +328,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["code impact analysis", "GitHub code impact analysis", "QA release prioritization"],
     publishedAt: "2026-12-15",
     readTime: "5 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/repository-impact-analysis", label: "Explore Code Impact Analysis" },
     sections: [
       {
@@ -354,7 +354,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["track outsourced developers GitHub", "agency software progress", "AI GitHub commit analyzer"],
     publishedAt: "2026-12-11",
     readTime: "6 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/github-commit-analyzer", label: "Explore GitHub Commit Analyzer" },
     sections: [
       {
@@ -374,7 +374,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["AI codebase understanding", "Tree-sitter AST parser", "code search architecture"],
     publishedAt: "2026-12-07",
     readTime: "7 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/codebase-intelligence", label: "Explore AI Codebase Intelligence" },
     sections: [
       {
@@ -394,7 +394,7 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["AI code change explanation", "verified commit evidence", "evidence-based AI reporting"],
     publishedAt: "2026-12-05",
     readTime: "5 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/code-change-explainer", label: "Explore AI Code Change Explainer" },
     sections: [
       {
@@ -414,13 +414,13 @@ export const BLOG_POSTS: BlogPost[] = [
     keywords: ["GitHub repository analyzer setup", "GitHub App installation checklist", "GitHub AI onboarding"],
     publishedAt: "2026-12-01",
     readTime: "5 min read",
-    author: "RepoMind AI Team",
+    author: "Repostory Team",
     relatedSolution: { href: "/github-commit-analyzer", label: "Explore GitHub Commit Analyzer" },
     sections: [
       {
         heading: "Four Steps Before Connecting Production Repos",
         paragraphs: [
-          "First, decide which repositories belong in each organization workspace so Qdrant RAG context stays cleanly scoped. Second, install the RepoMind GitHub App with repository-level selection rather than blanket access. Third, verify commit authors use consistent GitHub-linked emails. Finally, review your first 15-day sync window inside Executive Overview.",
+          "First, decide which repositories belong in each organization workspace so Qdrant RAG context stays cleanly scoped. Second, install the Repostory GitHub App with repository-level selection rather than blanket access. Third, verify commit authors use consistent GitHub-linked emails. Finally, review your first 15-day sync window inside Executive Overview.",
         ],
       },
     ],

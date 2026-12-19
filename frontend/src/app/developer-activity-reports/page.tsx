@@ -32,20 +32,20 @@ export const metadata: Metadata = buildPageMetadata({
     "weekly engineering report",
     "GitHub developer productivity dashboard",
   ],
-  image: "/images/repomind-dashboard-overview.png",
-  imageAlt: "RepoMind AI developer activity chart and executive summary dashboard",
+  image: "/images/repostory-dashboard-overview.png",
+  imageAlt: "Repostory developer activity chart and executive summary dashboard",
 });
 
 const FAQS = [
   {
     question: "How are daily and weekly engineering reports generated?",
     answer:
-      "RepoMind AI schedules recurring daily and weekly executive digests via Celery Beat and also lets managers trigger on-demand reports inside the Reports workspace for any connected organization.",
+      "Repostory schedules recurring daily and weekly executive digests via Celery Beat and also lets managers trigger on-demand reports inside the Reports workspace for any connected organization.",
   },
   {
-    question: "Does RepoMind AI use keystroke logging or screen monitoring?",
+    question: "Does Repostory use keystroke logging or screen monitoring?",
     answer:
-      "No. RepoMind AI reports strictly on verified GitHub repository commits, lines changed, commit frequency, and AI-identified functional focus areas. It measures shipped engineering outcomes rather than invasive desktop surveillance.",
+      "No. Repostory reports strictly on verified GitHub repository commits, lines changed, commit frequency, and AI-identified functional focus areas. It measures shipped engineering outcomes rather than invasive desktop surveillance.",
   },
 ];
 
@@ -54,9 +54,9 @@ export default function DeveloperActivityReportsPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <JsonLd
         data={buildSoftwareApplicationJsonLd({
-          name: "RepoMind AI Developer Activity Reporting",
+          name: "Repostory Developer Activity Reporting",
           url: `${SITE_URL}/developer-activity-reports`,
-          screenshot: `${SITE_URL}/images/repomind-dashboard-overview.png`,
+          screenshot: `${SITE_URL}/images/repostory-dashboard-overview.png`,
           description:
             "Developer activity reporting tool generating daily and weekly plain-English executive summaries and verified contributor charts.",
         })}
@@ -88,7 +88,7 @@ export default function DeveloperActivityReportsPage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/compare/repomind-vs-developer-analytics"
+                href="/compare/repostory-vs-developer-analytics"
                 className="inline-flex items-center gap-2 border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-medium px-5 py-3 rounded-xl transition-colors"
               >
                 Compare vs. Vanity Trackers
@@ -98,8 +98,8 @@ export default function DeveloperActivityReportsPage() {
 
           <figure className="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
             <Image
-              src="/images/repomind-dashboard-overview.png"
-              alt="RepoMind AI Executive Overview displaying Developer Work Comparison bar chart and Combined Engineering Summary"
+              src="/images/repostory-dashboard-overview.png"
+              alt="Repostory Executive Overview displaying Developer Work Comparison bar chart and Combined Engineering Summary"
               width={1280}
               height={760}
               priority
@@ -146,7 +146,7 @@ export default function DeveloperActivityReportsPage() {
           <div className="space-y-3">
             <h2 className="text-2xl font-bold text-slate-900">Outcomes Over Surveillance</h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Counting raw lines of code or monitoring mouse activity drives toxic incentives and artificial churn. RepoMind AI pairs contributor volume with plain-English focus summaries (such as <em>Payment Checkout</em> or <em>AST Indexing</em>) so leaders see what capabilities shipped, and developers get fair credit for complex architectural fixes.
+              Counting raw lines of code or monitoring mouse activity drives toxic incentives and artificial churn. Repostory pairs contributor volume with plain-English focus summaries (such as <em>Payment Checkout</em> or <em>AST Indexing</em>) so leaders see what capabilities shipped, and developers get fair credit for complex architectural fixes.
             </p>
             <Link
               href="/blog/measuring-developer-contributions-without-toxic-surveillance"
@@ -157,8 +157,8 @@ export default function DeveloperActivityReportsPage() {
           </div>
           <figure className="bg-slate-950 rounded-xl p-2">
             <Image
-              src="/images/repomind-ai-chat-reports.png"
-              alt="RepoMind AI Weekly Executive Report highlighting engineering progress and risk alerts alongside AI Chat"
+              src="/images/repostory-ai-chat-reports.png"
+              alt="Repostory Weekly Executive Report highlighting engineering progress and risk alerts alongside AI Chat"
               width={1200}
               height={740}
               loading="lazy"

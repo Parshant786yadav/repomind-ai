@@ -20,7 +20,7 @@ export default function BlogIndexPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "RepoMind AI Blog",
+    name: "Repostory Blog",
     url: absoluteUrl("/blog"),
     description:
       "Guides and technical insights on GitHub repository analysis, AI code change explanations, and developer activity reporting.",

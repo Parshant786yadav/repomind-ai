@@ -19,10 +19,10 @@ import { buildArticleJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Technical Documentation: Setup, AST Indexing, Webhooks & Deployment",
   description:
-    "Official RepoMind AI product documentation covering GitHub App OAuth, HMAC-SHA256 webhooks, Tree-sitter AST languages, Qdrant isolation, LLM providers, and AWS ECS deployment.",
+    "Official Repostory product documentation covering GitHub App OAuth, HMAC-SHA256 webhooks, Tree-sitter AST languages, Qdrant isolation, LLM providers, and AWS ECS deployment.",
   path: "/docs",
   keywords: [
-    "RepoMind AI documentation",
+    "Repostory documentation",
     "GitHub App webhook setup",
     "Tree-sitter AST languages",
     "Qdrant multi-tenant RAG",
@@ -36,13 +36,13 @@ export default function DocsPage() {
       <JsonLd
         data={buildArticleJsonLd({
           type: "TechArticle",
-          title: "RepoMind AI Technical Documentation",
+          title: "Repostory Technical Documentation",
           description:
             "Reference guide for GitHub App connection, webhook verification, AST parsing, vector indexing, LLM configuration, and self-hosted deployment.",
           path: "/docs",
           publishedAt: "2026-12-01",
           modifiedAt: "2026-12-19",
-          author: "RepoMind AI Engineering Team",
+          author: "Repostory Engineering Team",
           category: "Documentation",
         })}
       />
@@ -57,7 +57,7 @@ export default function DocsPage() {
             Product &amp; Architecture Reference
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
-            RepoMind AI Documentation
+            Repostory Documentation
           </h1>
           <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
             Verified technical reference for connecting GitHub repositories, managing commit sync windows, configuring AI providers, and understanding multi-tenant isolation.
@@ -83,7 +83,7 @@ export default function DocsPage() {
             <h2 className="text-2xl font-bold text-slate-900">1. GitHub App OAuth &amp; Scoped Permissions</h2>
           </div>
           <p className="text-sm text-slate-700 leading-relaxed">
-            RepoMind AI authenticates via an official GitHub App (`GITHUB_APP_ID`, `GITHUB_APP_SLUG`) rather than asking users for broad Personal Access Tokens. Users sign in with GitHub OAuth or email/password, then authorize the GitHub App on specific personal or organization repositories.
+            Repostory authenticates via an official GitHub App (`GITHUB_APP_ID`, `GITHUB_APP_SLUG`) rather than asking users for broad Personal Access Tokens. Users sign in with GitHub OAuth or email/password, then authorize the GitHub App on specific personal or organization repositories.
           </p>
           <ul className="text-sm text-slate-600 space-y-2 list-disc list-inside">
             <li><strong>Short-lived tokens:</strong> The backend signs an RS256 App JWT with `GITHUB_PRIVATE_KEY` and exchanges it for 1-hour Installation Access Tokens.</li>
@@ -158,7 +158,7 @@ export default function DocsPage() {
             <h2 className="text-2xl font-bold text-slate-900">4. LLM Orchestration &amp; Langfuse Grounding</h2>
           </div>
           <p className="text-sm text-slate-700 leading-relaxed">
-            RepoMind AI orchestrates commit analysis and chat via LangGraph workflows supporting OpenAI (`gpt-4o`), Google Gemini (`gemini-2.0-flash`), and Groq (`openai/gpt-oss-120b`). Embeddings support OpenAI (`text-embedding-3-small`), Gemini (`text-embedding-004`), and a deterministic local token-hashing fallback when no external embedding key is set.
+            Repostory orchestrates commit analysis and chat via LangGraph workflows supporting OpenAI (`gpt-4o`), Google Gemini (`gemini-2.0-flash`), and Groq (`openai/gpt-oss-120b`). Embeddings support OpenAI (`text-embedding-3-small`), Gemini (`text-embedding-004`), and a deterministic local token-hashing fallback when no external embedding key is set.
           </p>
           <p className="text-sm text-slate-700 leading-relaxed">
             The `evaluate_grounding` node verifies that cited `file_path` entries exist in the actual commit diff or Qdrant RAG context and logs trace telemetry and grounding scores to Langfuse when enabled.

@@ -74,7 +74,7 @@ export default async function ComparisonDetailPage({
               <thead className="bg-slate-950 text-white">
                 <tr>
                   <th className="py-3.5 px-5 font-semibold">Capability</th>
-                  <th className="py-3.5 px-5 font-semibold text-indigo-300">RepoMind AI</th>
+                  <th className="py-3.5 px-5 font-semibold text-indigo-300">Repostory</th>
                   <th className="py-3.5 px-5 font-semibold text-slate-300">{cmp.competitorLabel}</th>
                 </tr>
               </thead>
@@ -82,7 +82,7 @@ export default async function ComparisonDetailPage({
                 {cmp.rows.map((row) => (
                   <tr key={row.criterion}>
                     <td className="py-4 px-5 font-semibold text-slate-900 align-top">{row.criterion}</td>
-                    <td className="py-4 px-5 text-slate-700 align-top bg-indigo-50/30">{row.repomind}</td>
+                    <td className="py-4 px-5 text-slate-700 align-top bg-indigo-50/30">{row.repostory}</td>
                     <td className="py-4 px-5 text-slate-600 align-top">{row.alternative}</td>
                   </tr>
                 ))}
@@ -99,9 +99,9 @@ export default async function ComparisonDetailPage({
           <div className="bg-indigo-50 border border-indigo-200 rounded-2xl p-6 space-y-2.5">
             <h2 className="text-lg font-bold text-indigo-950 flex items-center gap-2">
               <CheckCircle2 className="h-5 w-5 text-indigo-600" aria-hidden="true" />
-              When RepoMind AI Fits Best
+              When Repostory Fits Best
             </h2>
-            <p className="text-sm text-indigo-950/90 leading-relaxed">{cmp.whenRepoMindWins}</p>
+            <p className="text-sm text-indigo-950/90 leading-relaxed">{cmp.whenRepostoryWins}</p>
           </div>
         </section>
 
@@ -113,7 +113,7 @@ export default async function ComparisonDetailPage({
             href="/login"
             className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm"
           >
-            Try RepoMind AI Free <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Try Repostory Free <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </main>

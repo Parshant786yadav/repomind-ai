@@ -74,7 +74,7 @@ export function PublicHeader() {
           <div className="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center shadow-sm">
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
           </div>
-          <span>RepoMind AI</span>
+          <span>Repostory</span>
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm">

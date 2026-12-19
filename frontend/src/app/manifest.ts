@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "RepoMind AI: GitHub Repository Intelligence",
-    short_name: "RepoMind AI",
+    name: "Repostory: GitHub Repository Intelligence",
+    short_name: "Repostory",
     description:
       "AI-powered GitHub commit analyzer and repository intelligence platform translating commits and diffs into plain-English business summaries.",
     start_url: "/",

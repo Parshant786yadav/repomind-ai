@@ -7,12 +7,12 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About RepoMind AI: Mission & Engineering Principles",
+  title: "About Repostory: Mission & Engineering Principles",
   description:
-    "Learn why we built RepoMind AI to bridge the communication gap between software engineers and non-technical CEOs, founders, and project managers.",
+    "Learn why we built Repostory to bridge the communication gap between software engineers and non-technical CEOs, founders, and project managers.",
   path: "/about",
   keywords: [
-    "about RepoMind AI",
+    "about Repostory",
     "GitHub repository intelligence",
     "engineering communication for founders",
   ],
@@ -29,7 +29,7 @@ export default function AboutPage() {
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            About RepoMind AI
+            About Repostory
           </div>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
             Making software engineering transparent for every leader.
@@ -91,7 +91,7 @@ export default function AboutPage() {
 
         <div className="bg-slate-950 text-white rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="text-2xl font-bold">Want to see RepoMind AI on your repositories?</h2>
+            <h2 className="text-2xl font-bold">Want to see Repostory on your repositories?</h2>
             <p className="text-sm text-slate-300 mt-1">
               Connect a public or private GitHub repository in minutes.
             </p>

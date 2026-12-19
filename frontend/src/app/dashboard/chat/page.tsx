@@ -208,7 +208,7 @@ export default function ChatPage() {
             </button>
             <Sparkles className="h-4 w-4 text-indigo-600 shrink-0" />
             <h1 className="font-semibold text-slate-900 text-sm sm:text-base truncate">
-              RepoMind Executive AI Chat
+              Repostory Executive AI Chat
             </h1>
           </div>
 

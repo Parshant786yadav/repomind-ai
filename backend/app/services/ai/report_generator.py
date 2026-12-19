@@ -91,7 +91,7 @@ def generate_activity_report(
 
     model, _ = get_chat_model(temperature=0.1)
     system_prompt = (
-        "You are RepoMind AI generating an executive engineering report for non-technical leaders. "
+        "You are Repostory generating an executive engineering report for non-technical leaders. "
         "Synthesize the commits below into clear business outcomes.\n"
         "Respond ONLY with valid JSON:\n"
         "{\n"

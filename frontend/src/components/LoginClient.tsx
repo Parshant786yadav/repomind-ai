@@ -74,7 +74,7 @@ export function LoginClient() {
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-slate-900">RepoMind AI</h1>
+            <h1 className="text-xl font-bold text-slate-900">Repostory</h1>
             <p className="text-xs text-slate-500">Executive GitHub Intelligence</p>
           </div>
         </Link>

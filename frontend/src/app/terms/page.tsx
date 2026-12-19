@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
   description:
-    "Terms of Service governing access to and use of the RepoMind AI GitHub repository intelligence platform.",
+    "Terms of Service governing access to and use of the Repostory GitHub repository intelligence platform.",
   path: "/terms",
 });
 
@@ -27,14 +27,14 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-slate-900">1. Workspace Authorization</h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            By using RepoMind AI, you confirm that you have the necessary authority from your organization or repository owner to install the RepoMind GitHub App and connect selected repositories to your workspace.
+            By using Repostory, you confirm that you have the necessary authority from your organization or repository owner to install the Repostory GitHub App and connect selected repositories to your workspace.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-xl font-bold text-slate-900">2. Informational AI Outputs</h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            RepoMind AI generates plain-English commit explanations, risk assessments, activity summaries, and conversational Q&amp;A backed by file and line evidence citations for project visibility. Engineering teams remain responsible for code review, QA verification, and production deployment decisions.
+            Repostory generates plain-English commit explanations, risk assessments, activity summaries, and conversational Q&amp;A backed by file and line evidence citations for project visibility. Engineering teams remain responsible for code review, QA verification, and production deployment decisions.
           </p>
         </section>
 
@@ -43,7 +43,7 @@ export default function TermsPage() {
           <p className="text-sm text-slate-600 leading-relaxed">
             You agree not to attempt cross-tenant access, abuse webhook endpoints, or connect unauthorized repositories. For account or legal inquiries, contact{" "}
             <Link href="/contact" className="text-indigo-600 hover:underline font-medium">
-              RepoMind AI Support
+              Repostory Support
             </Link>{" "}
             or review our{" "}
             <Link href="/privacy" className="text-indigo-600 hover:underline font-medium">

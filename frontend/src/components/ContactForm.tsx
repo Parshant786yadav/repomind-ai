@@ -22,8 +22,8 @@ export function ContactForm() {
         <h2 className="text-xl font-bold text-slate-900">Inquiry Prepared</h2>
         <p className="text-sm text-slate-600 max-w-md mx-auto">
           Thank you, {name || "friend"}! For urgent private-repo onboarding or AWS deployment support, you can also email us directly at{" "}
-          <a href="mailto:support@repomind.ai" className="text-indigo-600 font-medium underline">
-            support@repomind.ai
+          <a href="mailto:support@repostory.ai" className="text-indigo-600 font-medium underline">
+            support@repostory.ai
           </a>
           .
         </p>

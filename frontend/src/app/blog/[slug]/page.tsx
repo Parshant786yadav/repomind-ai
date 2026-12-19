@@ -146,7 +146,7 @@ export default async function BlogArticlePage({
 
         <section className="bg-slate-950 text-white rounded-2xl p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-bold">Try RepoMind AI on your GitHub repository</h2>
+            <h2 className="text-lg font-bold">Try Repostory on your GitHub repository</h2>
             <p className="text-xs text-slate-300 mt-1">
               Get plain-English commit explanations and executive reports in minutes.
             </p>

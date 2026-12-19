@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://repomind.ai").replace(/\/+$/, "");
-export const SITE_NAME = "RepoMind AI";
-export const DEFAULT_OG_IMAGE = "/images/og-repomind.png";
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://repostory.ai").replace(/\/+$/, "");
+export const SITE_NAME = "Repostory";
+export const DEFAULT_OG_IMAGE = "/images/og-repostory.png";
 
 export function absoluteUrl(path: string): string {
   if (!path || path === "/") {
@@ -32,7 +32,7 @@ export function buildPageMetadata({
   path,
   keywords,
   image = DEFAULT_OG_IMAGE,
-  imageAlt = "RepoMind AI: Plain-English GitHub Commit Analyzer and Repository Intelligence",
+  imageAlt = "Repostory: Plain-English GitHub Commit Analyzer and Repository Intelligence",
   type = "website",
   publishedTime,
   modifiedTime,
@@ -115,17 +115,17 @@ export function buildOrganizationJsonLd() {
     url: `${SITE_URL}/`,
     logo: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/images/og-repomind.png`,
+      url: `${SITE_URL}/images/og-repostory.png`,
       width: 1200,
       height: 630,
     },
     description:
       "AI-powered GitHub repository intelligence platform translating commits, code diffs, and repository architecture into plain-English business reporting with verifiable file and line evidence.",
-    email: "support@repomind.ai",
+    email: "support@repostory.ai",
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "support@repomind.ai",
+      email: "support@repostory.ai",
       url: `${SITE_URL}/contact`,
       availableLanguage: ["English"],
     },
@@ -163,10 +163,10 @@ export function buildSoftwareApplicationJsonLd(overrides?: {
     applicationSubCategory: "AI GitHub Repository Intelligence & Commit Analysis",
     operatingSystem: "Web",
     url: overrides?.url || `${SITE_URL}/`,
-    screenshot: overrides?.screenshot || `${SITE_URL}/images/repomind-dashboard-overview.png`,
+    screenshot: overrides?.screenshot || `${SITE_URL}/images/repostory-dashboard-overview.png`,
     description:
       overrides?.description ||
-      "RepoMind AI automatically analyzes GitHub commits and code pushes using Tree-sitter AST parsing, Qdrant vector RAG, and LangGraph to explain code changes in plain business English with verifiable evidence citations.",
+      "Repostory automatically analyzes GitHub commits and code pushes using Tree-sitter AST parsing, Qdrant vector RAG, and LangGraph to explain code changes in plain business English with verifiable evidence citations.",
     featureList: overrides?.featureList || [
       "Real-time GitHub App OAuth and HMAC-SHA256 webhook commit ingestion",
       "Plain-English code change explanations and business impact summaries",

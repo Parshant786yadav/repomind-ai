@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Code Impact Analysis: AI Commit Risk Scoring & Dependency Checks",
   description:
-    "Detect high-risk GitHub code changes early with RepoMind AI. Assess impact across dependencies with Tree-sitter AST, Qdrant RAG, and 4-tier release risk alerts.",
+    "Detect high-risk GitHub code changes early with Repostory. Assess impact across dependencies with Tree-sitter AST, Qdrant RAG, and 4-tier release risk alerts.",
   path: "/repository-impact-analysis",
   keywords: [
     "code impact analysis",
@@ -62,9 +62,9 @@ const RISK_TIERS = [
 
 const FAQS = [
   {
-    question: "How does RepoMind AI know if a small commit impacts critical systems?",
+    question: "How does Repostory know if a small commit impacts critical systems?",
     answer:
-      "RepoMind AI parses import dependencies and AST symbols with Tree-sitter and retrieves related callers from Qdrant before scoring impact. Modifying a shared auth helper or payment validator automatically carries surrounding dependency context.",
+      "Repostory parses import dependencies and AST symbols with Tree-sitter and retrieves related callers from Qdrant before scoring impact. Modifying a shared auth helper or payment validator automatically carries surrounding dependency context.",
   },
   {
     question: "How are AI hallucinations prevented in risk and impact reports?",
@@ -78,7 +78,7 @@ export default function RepositoryImpactAnalysisPage() {
     <div className="min-h-screen bg-slate-950 text-white flex flex-col">
       <JsonLd
         data={buildSoftwareApplicationJsonLd({
-          name: "RepoMind AI Repository Impact Analysis",
+          name: "Repostory Repository Impact Analysis",
           url: `${SITE_URL}/repository-impact-analysis`,
           description:
             "AI code impact analysis and 4-tier commit risk scoring powered by Tree-sitter AST dependencies, Qdrant RAG, and Langfuse verification.",
@@ -99,7 +99,7 @@ export default function RepositoryImpactAnalysisPage() {
             GitHub Code Impact Analysis &amp; Release Risk Alerts
           </h1>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            Not every push carries equal risk. Changing a button color is routine; changing payment webhook verification or multi-tenant permissions can break production. RepoMind AI scores every commit across four risk tiers and explains business impact before release.
+            Not every push carries equal risk. Changing a button color is routine; changing payment webhook verification or multi-tenant permissions can break production. Repostory scores every commit across four risk tiers and explains business impact before release.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link

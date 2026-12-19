@@ -4,9 +4,9 @@ import { DashboardAuthShell } from "@/components/DashboardAuthShell";
 export const metadata: Metadata = {
   title: {
     default: "Workspace Dashboard",
-    template: "%s | Workspace | RepoMind AI",
+    template: "%s | Workspace | Repostory",
   },
-  description: "Private organization workspace for RepoMind AI GitHub repository intelligence.",
+  description: "Private organization workspace for Repostory GitHub repository intelligence.",
   robots: {
     index: false,
     follow: false,

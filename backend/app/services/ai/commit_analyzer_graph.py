@@ -70,7 +70,7 @@ def _analyze_business_impact(state: CommitAnalysisState) -> CommitAnalysisState:
     )
 
     system_prompt = (
-        "You are RepoMind AI, an executive engineering intelligence analyst. "
+        "You are Repostory, an executive engineering intelligence analyst. "
         "Your audience is non-technical CEOs, product managers, and engineering leaders. "
         "Translate technical Git commits and code diffs into crystal-clear plain English. "
         "Avoid jargon where possible, explain what changed, what functionality was added or modified, "

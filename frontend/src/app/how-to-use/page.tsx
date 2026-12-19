@@ -19,12 +19,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildHowToJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "How to Use RepoMind AI: 5-Step Setup & Visual Guide",
+  title: "How to Use Repostory: 5-Step Setup & Visual Guide",
   description:
-    "Follow our 5-step visual guide to sign in with GitHub OAuth, install the RepoMind GitHub App, control 15-day imports, inspect commit insights, and ask AI Chat.",
+    "Follow our 5-step visual guide to sign in with GitHub OAuth, install the Repostory GitHub App, control 15-day imports, inspect commit insights, and ask AI Chat.",
   path: "/how-to-use",
   keywords: [
-    "how to use RepoMind AI",
+    "how to use Repostory",
     "connect GitHub repo to AI",
     "GitHub commit analyzer tutorial",
     "GitHub repository analyzer guide",
@@ -42,7 +42,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: "Control Imports & Save LLM Tokens",
-    text: "RepoMind AI imports only the last 15 days of commits by default. Use the Import ON / Import Stopped toggle anytime while live push webhooks continue automatically.",
+    text: "Repostory imports only the last 15 days of commits by default. Use the Import ON / Import Stopped toggle anytime while live push webhooks continue automatically.",
   },
   {
     name: "Review Overview, Charts & Committer Insights",
@@ -59,7 +59,7 @@ export default function HowToUsePage() {
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <JsonLd
         data={buildHowToJsonLd({
-          name: "How to Set Up and Use RepoMind AI in 5 Steps",
+          name: "How to Set Up and Use Repostory in 5 Steps",
           description:
             "Step-by-step walkthrough to connect GitHub repositories and generate plain-English commit explanations and reports.",
           path: "/how-to-use",
@@ -77,7 +77,7 @@ export default function HowToUsePage() {
             Visual Walkthrough
           </div>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
-            How to Use RepoMind AI in 5 Simple Steps
+            How to Use Repostory in 5 Simple Steps
           </h1>
           <p className="text-slate-600 text-base">
             Go from zero to plain-English engineering intelligence in under 3 minutes, no coding required.
@@ -101,7 +101,7 @@ export default function HowToUsePage() {
           <div className="bg-slate-100 border border-slate-200 rounded-xl p-5 space-y-3">
             <div className="text-[11px] font-semibold uppercase text-slate-500">Screen Preview: /login</div>
             <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
-              <div className="font-bold text-slate-900 text-sm">RepoMind AI</div>
+              <div className="font-bold text-slate-900 text-sm">Repostory</div>
               <div className="w-full bg-slate-900 text-white text-xs font-medium py-2.5 px-4 rounded-lg text-center ring-2 ring-indigo-500 ring-offset-2">
                 Click: Continue with GitHub
               </div>
@@ -116,7 +116,7 @@ export default function HowToUsePage() {
             <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Step 2</span>
             <h2 className="text-2xl font-bold text-slate-900">Install the GitHub App &amp; Select Repos</h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              In the left sidebar, open <strong>Repositories</strong> and click <strong>+ Install GitHub App</strong>. GitHub will ask which public or private repositories you want RepoMind AI to access. Select them and click <strong>Install</strong>.
+              In the left sidebar, open <strong>Repositories</strong> and click <strong>+ Install GitHub App</strong>. GitHub will ask which public or private repositories you want Repostory to access. Select them and click <strong>Install</strong>.
             </p>
             <p className="text-xs text-slate-500">
               Then click your GitHub account button (e.g. <code>@your-account</code>) and click <strong>Connect</strong> next to any repository.
@@ -155,7 +155,7 @@ export default function HowToUsePage() {
             <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Step 3</span>
             <h2 className="text-2xl font-bold text-slate-900">Control Imports &amp; Save Tokens</h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              RepoMind AI automatically imports only the <strong>last 15 days</strong> of commits (saving tokens) and indexes your codebase. On each repository card, use the <strong>Import ON / Import Stopped</strong> toggle anytime to pause or resume historical importing, future GitHub pushes always continue automatically!
+              Repostory automatically imports only the <strong>last 15 days</strong> of commits (saving tokens) and indexes your codebase. On each repository card, use the <strong>Import ON / Import Stopped</strong> toggle anytime to pause or resume historical importing, future GitHub pushes always continue automatically!
             </p>
           </div>
 
@@ -245,7 +245,7 @@ export default function HowToUsePage() {
             href="/login"
             className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-7 py-3.5 rounded-xl transition-colors"
           >
-            Start Using RepoMind AI Now
+            Start Using Repostory Now
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link

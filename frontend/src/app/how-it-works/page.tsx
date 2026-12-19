@@ -20,9 +20,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildArticleJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "How RepoMind AI Works: GitHub AI Architecture, AST & RAG",
+  title: "How Repostory Works: GitHub AI Architecture, AST & RAG",
   description:
-    "Discover how RepoMind AI connects to GitHub via OAuth and webhooks, parses code with Tree-sitter AST, indexes into Qdrant RAG, and explains commits with LangGraph.",
+    "Discover how Repostory connects to GitHub via OAuth and webhooks, parses code with Tree-sitter AST, indexes into Qdrant RAG, and explains commits with LangGraph.",
   path: "/how-it-works",
   keywords: [
     "how GitHub AI works",
@@ -31,8 +31,8 @@ export const metadata: Metadata = buildPageMetadata({
     "LangGraph commit analysis",
     "GitHub webhook AI",
   ],
-  image: "/images/repomind-architecture-pipeline.png",
-  imageAlt: "RepoMind AI 4-stage technical pipeline from GitHub webhooks to LangGraph intelligence",
+  image: "/images/repostory-architecture-pipeline.png",
+  imageAlt: "Repostory 4-stage technical pipeline from GitHub webhooks to LangGraph intelligence",
 });
 
 const PIPELINE_STEPS = [
@@ -41,7 +41,7 @@ const PIPELINE_STEPS = [
     title: "Secure GitHub App OAuth & Scoped Access",
     icon: Lock,
     description:
-      "You authorize RepoMind AI using an official GitHub App. Unlike risky Personal Access Tokens, you choose exact repositories (public or private). Our backend exchanges an RS256 App JWT for short-lived 1-hour installation tokens.",
+      "You authorize Repostory using an official GitHub App. Unlike risky Personal Access Tokens, you choose exact repositories (public or private). Our backend exchanges an RS256 App JWT for short-lived 1-hour installation tokens.",
     highlights: [
       "Read-only repository permissions",
       "Encrypted token storage at rest (Fernet)",
@@ -53,7 +53,7 @@ const PIPELINE_STEPS = [
     title: "Real-Time Webhook Detection & 15-Day Smart Sync",
     icon: Webhook,
     description:
-      "When you connect a repository, RepoMind AI imports only the last 15 days of commits to save LLM tokens. Going forward, every developer push triggers an HMAC-SHA256 verified GitHub Webhook that queues background processing in Celery.",
+      "When you connect a repository, Repostory imports only the last 15 days of commits to save LLM tokens. Going forward, every developer push triggers an HMAC-SHA256 verified GitHub Webhook that queues background processing in Celery.",
     highlights: [
       "Idempotent delivery tracking (no duplicate analysis)",
       "Stop/Resume historical import toggle anytime",
@@ -65,7 +65,7 @@ const PIPELINE_STEPS = [
     title: "Tree-sitter AST Parsing & Qdrant Vector RAG",
     icon: FileCode2,
     description:
-      "Instead of blindly reading isolated diff lines, RepoMind AI parses Python, TypeScript, JavaScript, and Go with Tree-sitter into functions, classes, line spans, and import dependencies, and stores them in Qdrant filtered strictly by your organization_id.",
+      "Instead of blindly reading isolated diff lines, Repostory parses Python, TypeScript, JavaScript, and Go with Tree-sitter into functions, classes, line spans, and import dependencies, and stores them in Qdrant filtered strictly by your organization_id.",
     highlights: [
       "Understands callers and cross-file dependencies",
       "Incremental re-indexing on modified files",
@@ -92,15 +92,15 @@ export default function HowItWorksPage() {
       <JsonLd
         data={buildArticleJsonLd({
           type: "TechArticle",
-          title: "How RepoMind AI Works: GitHub App, Tree-sitter AST, Qdrant RAG & LangGraph",
+          title: "How Repostory Works: GitHub App, Tree-sitter AST, Qdrant RAG & LangGraph",
           description:
-            "End-to-end architecture explanation of RepoMind AI's GitHub commit ingestion and plain-English synthesis pipeline.",
+            "End-to-end architecture explanation of Repostory's GitHub commit ingestion and plain-English synthesis pipeline.",
           path: "/how-it-works",
           publishedAt: "2026-12-01",
           modifiedAt: "2026-12-19",
-          author: "RepoMind AI Engineering Team",
+          author: "Repostory Engineering Team",
           category: "Architecture",
-          image: "/images/repomind-architecture-pipeline.png",
+          image: "/images/repostory-architecture-pipeline.png",
         })}
       />
       <PublicHeader />
@@ -114,7 +114,7 @@ export default function HowItWorksPage() {
             Under the Hood
           </div>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
-            How RepoMind AI Turns Code Into Plain-English Clarity
+            How Repostory Turns Code Into Plain-English Clarity
           </h1>
           <p className="text-slate-300 text-base md:text-lg">
             A production-grade pipeline combining GitHub Apps, Tree-sitter AST parsing, Qdrant vector search, and LangGraph AI orchestration, built for non-technical leaders.
@@ -123,8 +123,8 @@ export default function HowItWorksPage() {
 
         <figure className="bg-slate-900 border border-slate-800 rounded-2xl p-3">
           <Image
-            src="/images/repomind-architecture-pipeline.png"
-            alt="RepoMind AI technical architecture pipeline from GitHub App webhooks to AST parsing, Qdrant RAG, and LangGraph verification"
+            src="/images/repostory-architecture-pipeline.png"
+            alt="Repostory technical architecture pipeline from GitHub App webhooks to AST parsing, Qdrant RAG, and LangGraph verification"
             width={1280}
             height={620}
             priority

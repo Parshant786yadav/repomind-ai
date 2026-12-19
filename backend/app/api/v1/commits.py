@@ -288,7 +288,7 @@ async def get_executive_summary(
             )
 
         system_prompt = (
-            "You are RepoMind AI writing an executive project digest for a non-technical CEO/Manager. "
+            "You are Repostory writing an executive project digest for a non-technical CEO/Manager. "
             "Synthesize ALL commits below into one cohesive project-wide summary (never list individual commit SHAs) "
             "and a concise summary per developer.\n"
             "Respond ONLY with valid JSON:\n"

@@ -32,15 +32,15 @@ export const metadata: Metadata = buildPageMetadata({
     "non-technical code explainer",
     "GitHub diff summarizer",
   ],
-  image: "/images/repomind-commit-analysis.png",
-  imageAlt: "RepoMind AI code change explanation breaking down capabilities, improvements, and bug fixes",
+  image: "/images/repostory-commit-analysis.png",
+  imageAlt: "Repostory code change explanation breaking down capabilities, improvements, and bug fixes",
 });
 
 const FAQS = [
   {
     question: "How is AI code change explanation different from summarizing a commit message?",
     answer:
-      "Commit messages are often vague or outdated. RepoMind AI reads up to 12,000 characters of actual file diff patches alongside related AST symbols retrieved from Qdrant so the explanation reflects what the code actually does.",
+      "Commit messages are often vague or outdated. Repostory reads up to 12,000 characters of actual file diff patches alongside related AST symbols retrieved from Qdrant so the explanation reflects what the code actually does.",
   },
   {
     question: "Can non-technical managers verify the explanation without reading source code?",
@@ -54,7 +54,7 @@ export default function CodeChangeExplainerPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <JsonLd
         data={buildSoftwareApplicationJsonLd({
-          name: "RepoMind AI Code Change Explainer",
+          name: "Repostory Code Change Explainer",
           url: `${SITE_URL}/code-change-explainer`,
           description:
             "AI code change explanation engine that converts Git diffs and AST repository context into plain-English business summaries.",
@@ -75,7 +75,7 @@ export default function CodeChangeExplainerPage() {
             AI Code Change Explanation for Founders &amp; Product Leaders
           </h1>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            A single code push can touch half a dozen files across backend APIs, database schemas, and UI components. RepoMind AI translates those diffs into four business-readable sections, keeping Git jargon out of executive reporting while preserving clickable line-level proof.
+            A single code push can touch half a dozen files across backend APIs, database schemas, and UI components. Repostory translates those diffs into four business-readable sections, keeping Git jargon out of executive reporting while preserving clickable line-level proof.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
@@ -99,7 +99,7 @@ export default function CodeChangeExplainerPage() {
           <div className="space-y-1">
             <h2 className="text-2xl font-bold text-slate-900">Side-by-Side: Raw Code Diff vs. Business Translation</h2>
             <p className="text-sm text-slate-600">
-              How RepoMind AI turns a Python/FastAPI tenant dependency diff into clear language for stakeholders.
+              How Repostory turns a Python/FastAPI tenant dependency diff into clear language for stakeholders.
             </p>
           </div>
 
@@ -194,7 +194,7 @@ export default function CodeChangeExplainerPage() {
             <Link href="/repository-impact-analysis" className="text-slate-600 hover:text-slate-900">
               Code Impact &amp; Risk Analysis
             </Link>
-            <Link href="/compare/repomind-vs-commit-summarizers" className="text-slate-600 hover:text-slate-900">
+            <Link href="/compare/repostory-vs-commit-summarizers" className="text-slate-600 hover:text-slate-900">
               Compare vs. Basic Diff Summarizers
             </Link>
           </div>
