@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     FRONTEND_URL: str = "http://localhost:3000"
     BACKEND_URL: str = "http://localhost:8000"
-    CORS_ORIGINS: list[str] = ["http://localhost:3000"]
+    CORS_ORIGINS: str = "http://localhost:3000"
 
     # Database
     DATABASE_URL: str = "postgresql+asyncpg://repomind:repomind_dev_password@localhost:5432/repomind"
@@ -72,19 +72,22 @@ class Settings(BaseSettings):
     LANGFUSE_SECRET_KEY: str = ""
     LANGFUSE_HOST: str = "https://cloud.langfuse.com"
 
-    @field_validator("CORS_ORIGINS", mode="before")
-    @classmethod
-    def parse_cors_origins(cls, v: str | list[str]) -> list[str]:
-        if isinstance(v, str):
+    def get_cors_origins(self) -> list[str]:
+        """Parse CORS_ORIGINS from JSON list, comma-separated URLs, or empty string."""
+        raw = (self.CORS_ORIGINS or "").strip()
+        origins: list[str] = []
+        if raw:
             import json
 
             try:
-                parsed = json.loads(v)
+                parsed = json.loads(raw)
                 if isinstance(parsed, list):
-                    return parsed
+                    origins = [str(item).strip().rstrip("/") for item in parsed if str(item).strip()]
             except json.JSONDecodeError:
-                return [item.strip() for item in v.split(",") if item.strip()]
-        return v
+                origins = [item.strip().rstrip("/") for item in raw.split(",") if item.strip()]
+        if self.FRONTEND_URL:
+            origins.append(self.FRONTEND_URL.strip().rstrip("/"))
+        return list(dict.fromkeys(origins))
 
     def get_github_private_key(self) -> str:
         """Return normalized PEM private key (supports literal \\n or base64)."""
