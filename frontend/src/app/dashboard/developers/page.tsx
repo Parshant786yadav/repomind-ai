@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BadgeCheck, GitCommit, Clock } from "lucide-react";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, getCachedResponse } from "@/lib/api";
 import type { DeveloperActivity } from "@/lib/types";
 import { DateFilterBar, getTodayDateFilter, type DateRangeFilter } from "@/components/DateFilterBar";
 import { DeveloperCardsSkeleton } from "@/components/Skeletons";
@@ -14,12 +14,20 @@ export default function DevelopersPage() {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     const params = new URLSearchParams();
     if (dateFilter.startDate) params.set("start_date", dateFilter.startDate);
     if (dateFilter.endDate) params.set("end_date", dateFilter.endDate);
 
-    apiFetch<DeveloperActivity[]>(`/commits/developers?${params.toString()}`)
+    const path = `/commits/developers?${params.toString()}`;
+    const cached = getCachedResponse<DeveloperActivity[]>(path);
+    if (cached) {
+      setDevelopers(cached);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
+    apiFetch<DeveloperActivity[]>(path)
       .then((list) => {
         if (!cancelled) setDevelopers(list);
       })

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -15,7 +16,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, getCachedResponse } from "@/lib/api";
 import type {
   CommitItem,
   DashboardOverview,
@@ -59,23 +60,48 @@ export default function DashboardOverviewPage() {
 
   useEffect(() => {
     let cancelled = false;
-    const ovParams = buildDateParams(dateFilter);
-    const sumParams = buildDateParams(dateFilter);
-    const devParams = buildDateParams(dateFilter);
+    const ovPath = `/repositories/overview?${buildDateParams(dateFilter).toString()}`;
+    const sumPath = `/commits/executive-summary?${buildDateParams(dateFilter).toString()}`;
+    const devPath = `/commits/developers?${buildDateParams(dateFilter).toString()}`;
 
-    setSummaryLoading(true);
-    Promise.all([
-      apiFetch<DashboardOverview>(`/repositories/overview?${ovParams.toString()}`),
-      apiFetch<ExecutiveSummaryResponse>(`/commits/executive-summary?${sumParams.toString()}`),
-      apiFetch<Repository[]>("/repositories"),
-      apiFetch<DeveloperActivity[]>(`/commits/developers?${devParams.toString()}`),
-    ])
-      .then(([ov, es, rp, dv]) => {
-        if (cancelled) return;
-        setOverview(ov);
-        setExecSummary(es);
-        setRepos(rp);
-        setDevelopers(dv);
+    const cachedOv = getCachedResponse<DashboardOverview>(ovPath);
+    const cachedEs = getCachedResponse<ExecutiveSummaryResponse>(sumPath);
+    const cachedRepos = getCachedResponse<Repository[]>("/repositories");
+    const cachedDevs = getCachedResponse<DeveloperActivity[]>(devPath);
+
+    if (cachedOv) setOverview(cachedOv);
+    if (cachedRepos) setRepos(cachedRepos);
+    if (cachedDevs) setDevelopers(cachedDevs);
+    if (cachedEs) {
+      setExecSummary(cachedEs);
+      setSummaryLoading(false);
+    } else {
+      setSummaryLoading(true);
+    }
+
+    // Fast DB queries render KPIs, repos, and developers immediately without waiting for LLM summary
+    apiFetch<DashboardOverview>(ovPath)
+      .then((ov) => {
+        if (!cancelled) setOverview(ov);
+      })
+      .catch(console.error);
+
+    apiFetch<Repository[]>("/repositories")
+      .then((rp) => {
+        if (!cancelled) setRepos(rp);
+      })
+      .catch(console.error);
+
+    apiFetch<DeveloperActivity[]>(devPath)
+      .then((dv) => {
+        if (!cancelled) setDevelopers(dv);
+      })
+      .catch(console.error);
+
+    // Executive summary runs independently (may invoke LLM on cold cache)
+    apiFetch<ExecutiveSummaryResponse>(sumPath)
+      .then((es) => {
+        if (!cancelled) setExecSummary(es);
       })
       .catch(console.error)
       .finally(() => {
@@ -403,11 +429,13 @@ export default function DashboardOverviewPage() {
         )}
       </div>
 
-      {activeModal && (
-        <div
-          className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
-          onClick={() => setActiveModal(null)}
-        >
+      {activeModal &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in"
+            onClick={() => setActiveModal(null)}
+          >
           <div
             className="bg-white border border-slate-200 rounded-t-2xl sm:rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] sm:max-h-[85vh] flex flex-col animate-modal-in"
             onClick={(e) => e.stopPropagation()}
@@ -530,8 +558,9 @@ export default function DashboardOverviewPage() {
                 ))}
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </div>
   );
 }

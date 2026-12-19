@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { History, Loader2, MessageSquarePlus, Send, Sparkles, X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import type { ChatMessage, ChatSession, Repository } from "@/lib/types";
@@ -168,28 +169,31 @@ export default function ChatPage() {
       </div>
 
       {/* Mobile Sessions Drawer */}
-      {showSessionsMobile && (
-        <div className="md:hidden fixed inset-0 z-50 flex">
-          <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm animate-fade-in"
-            onClick={() => setShowSessionsMobile(false)}
-          />
-          <div className="relative z-10 w-72 max-w-[85vw] h-full bg-white border-r border-slate-200 p-4 flex flex-col shadow-xl animate-slide-in-left">
-            <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
-              <span className="text-sm font-semibold text-slate-900">Chat History</span>
-              <button
-                type="button"
-                onClick={() => setShowSessionsMobile(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 tap-smooth"
-                aria-label="Close chat history"
-              >
-                <X className="h-4 w-4" />
-              </button>
+      {showSessionsMobile &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="md:hidden fixed inset-0 z-50 flex">
+            <div
+              className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm animate-fade-in"
+              onClick={() => setShowSessionsMobile(false)}
+            />
+            <div className="relative z-10 w-72 max-w-[85vw] h-full bg-white border-r border-slate-200 p-4 flex flex-col shadow-xl animate-slide-in-left">
+              <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                <span className="text-sm font-semibold text-slate-900">Chat History</span>
+                <button
+                  type="button"
+                  onClick={() => setShowSessionsMobile(false)}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 tap-smooth"
+                  aria-label="Close chat history"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="flex-1 min-h-0">{sessionsPanel}</div>
             </div>
-            <div className="flex-1 min-h-0">{sessionsPanel}</div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
 
       <div className="flex-1 bg-white border border-slate-200 rounded-xl flex flex-col min-w-0 shadow-sm">
         <div className="px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 flex items-center justify-between gap-2">

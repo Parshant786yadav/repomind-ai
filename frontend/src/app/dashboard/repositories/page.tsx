@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { GitBranch, Lock, Globe, RefreshCw, Plus, Trash2, ExternalLink, Loader2, X } from "lucide-react";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, getCachedResponse } from "@/lib/api";
 import type { Repository } from "@/lib/types";
 import { RepoCardsSkeleton } from "@/components/Skeletons";
 
@@ -41,9 +41,16 @@ export default function RepositoriesPage() {
 
   const loadAvailableRepos = async (instId: number) => {
     setSelectedInstId(instId);
-    setLoadingAvail(true);
+    const availPath = `/github/installations/${instId}/repos`;
+    const cachedAvail = getCachedResponse<AvailableRepo[]>(availPath, 120_000);
+    if (cachedAvail) {
+      setAvailableRepos(cachedAvail);
+      setLoadingAvail(false);
+    } else {
+      setLoadingAvail(true);
+    }
     try {
-      const list = await apiFetch<AvailableRepo[]>(`/github/installations/${instId}/repos`);
+      const list = await apiFetch<AvailableRepo[]>(availPath);
       setAvailableRepos(list);
     } catch (err) {
       setStatusMsg({
@@ -56,6 +63,16 @@ export default function RepositoriesPage() {
   };
 
   const loadData = async (autoLoadRepos = false) => {
+    const cachedRepos = getCachedResponse<Repository[]>("/repositories");
+    const cachedInst = getCachedResponse<Installation[]>("/github/installations");
+    if (cachedRepos) {
+      setRepos(cachedRepos);
+      setLoading(false);
+    }
+    if (cachedInst) {
+      setInstallations(cachedInst);
+    }
+
     try {
       const [r, inst] = await Promise.all([
         apiFetch<Repository[]>("/repositories"),
@@ -285,34 +302,57 @@ export default function RepositoriesPage() {
               Loading available repositories...
             </div>
           ) : (
-            availableRepos.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1 animate-fade-in">
-                {availableRepos.map((ar) => {
-                  const isConnecting = connectingId === ar.github_repo_id;
-                  return (
-                    <div
-                      key={ar.github_repo_id}
-                      className="flex items-center justify-between gap-3 border border-slate-200 hover:border-slate-300 rounded-lg p-3 transition-colors"
-                    >
-                      <div className="min-w-0">
-                        <div className="text-sm font-medium text-slate-900 truncate">{ar.full_name}</div>
-                        <div className="text-xs text-slate-500">
-                          {ar.is_private ? "Private" : "Public"} • {ar.primary_language || "Code"}
-                        </div>
-                      </div>
-                      <button
-                        onClick={() => handleConnectRepo(ar)}
-                        disabled={isConnecting}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white px-3 py-1.5 rounded-md shrink-0 tap-smooth"
+            (() => {
+              const unconnectedRepos = availableRepos.filter(
+                (ar) =>
+                  !repos.some(
+                    (r) =>
+                      r.github_repo_id === ar.github_repo_id ||
+                      r.full_name.toLowerCase() === ar.full_name.toLowerCase()
+                  )
+              );
+
+              if (availableRepos.length > 0 && unconnectedRepos.length === 0) {
+                return (
+                  <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2.5 animate-fade-in">
+                    All repositories from this GitHub installation are already connected.
+                  </p>
+                );
+              }
+
+              if (unconnectedRepos.length === 0) {
+                return null;
+              }
+
+              return (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1 animate-fade-in">
+                  {unconnectedRepos.map((ar) => {
+                    const isConnecting = connectingId === ar.github_repo_id;
+                    return (
+                      <div
+                        key={ar.github_repo_id}
+                        className="flex items-center justify-between gap-3 border border-slate-200 hover:border-slate-300 rounded-lg p-3 transition-colors"
                       >
-                        {isConnecting && <Loader2 className="h-3 w-3 animate-spin" />}
-                        {isConnecting ? "Connecting..." : "Connect"}
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            )
+                        <div className="min-w-0">
+                          <div className="text-sm font-medium text-slate-900 truncate">{ar.full_name}</div>
+                          <div className="text-xs text-slate-500">
+                            {ar.is_private ? "Private" : "Public"} • {ar.primary_language || "Code"}
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => handleConnectRepo(ar)}
+                          disabled={isConnecting}
+                          className="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white px-3 py-1.5 rounded-md shrink-0 tap-smooth"
+                        >
+                          {isConnecting && <Loader2 className="h-3 w-3 animate-spin" />}
+                          {isConnecting ? "Connecting..." : "Connect"}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })()
           )}
         </div>
       )}

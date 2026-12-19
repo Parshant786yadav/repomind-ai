@@ -121,23 +121,23 @@ body {
 
 @layer utilities {
   .animate-page-enter {
-    animation: rm-page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rm-page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
   .animate-fade-in {
-    animation: rm-fade-in 200ms ease-out both;
+    animation: rm-fade-in 200ms ease-out backwards;
   }
 
   .animate-modal-in {
-    animation: rm-modal-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: rm-modal-in 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   .animate-slide-in-left {
-    animation: rm-slide-in-left 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rm-slide-in-left 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
   .animate-slide-down {
-    animation: rm-slide-down 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: rm-slide-down 200ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 
   .skeleton-shimmer {

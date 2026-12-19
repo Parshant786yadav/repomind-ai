@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, getCachedResponse } from "@/lib/api";
 import type { CommitItem, DeveloperActivity, Repository } from "@/lib/types";
 import { CommitCard } from "@/components/CommitCard";
 import { DateFilterBar, getTodayDateFilter, type DateRangeFilter } from "@/components/DateFilterBar";
@@ -18,13 +18,17 @@ export default function CommitsPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const cachedRepos = getCachedResponse<Repository[]>("/repositories");
+    if (cachedRepos) setRepos(cachedRepos);
+    const cachedDevs = getCachedResponse<DeveloperActivity[]>("/commits/developers");
+    if (cachedDevs) setDevelopers(cachedDevs);
+
     apiFetch<Repository[]>("/repositories").then(setRepos).catch(console.error);
     apiFetch<DeveloperActivity[]>("/commits/developers").then(setDevelopers).catch(console.error);
   }, []);
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     const params = new URLSearchParams({ limit: "50" });
     if (repoId) params.set("repository_id", repoId);
     if (developerLogin) params.set("developer_login", developerLogin);
@@ -32,7 +36,16 @@ export default function CommitsPage() {
     if (dateFilter.startDate) params.set("start_date", dateFilter.startDate);
     if (dateFilter.endDate) params.set("end_date", dateFilter.endDate);
 
-    apiFetch<CommitItem[]>(`/commits?${params.toString()}`)
+    const path = `/commits?${params.toString()}`;
+    const cached = getCachedResponse<CommitItem[]>(path);
+    if (cached) {
+      setCommits(cached);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
+    apiFetch<CommitItem[]>(path)
       .then((list) => {
         if (!cancelled) setCommits(list);
       })

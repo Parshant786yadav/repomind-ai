@@ -1,4 +1,5 @@
 import json
+import time
 import uuid
 from collections import defaultdict
 from datetime import datetime
@@ -20,6 +21,10 @@ from app.schemas.repository import CommitAnalysisOut, CommitOut, DeveloperActivi
 from app.services.ai.llm_provider import get_chat_model, parse_json_response
 
 router = APIRouter(prefix="/commits", tags=["Commits & Developers"])
+
+_EXEC_SUMMARY_CACHE: dict[str, tuple[float, dict]] = {}
+_EXEC_SUMMARY_TTL_SECONDS = 600.0
+_EXEC_SUMMARY_MAX_ENTRIES = 200
 
 
 @router.get("", response_model=list[CommitOut])
@@ -91,43 +96,52 @@ async def list_developer_activity(
     org: Organization = Depends(get_current_org),
     db: AsyncSession = Depends(get_db),
 ) -> list[DeveloperActivityOut]:
-    """Return verified developer identities with commit counts, code volume, and focus areas."""
+    """Return verified developer identities with commit counts, code volume, and focus areas (no N+1)."""
     devs_result = await db.execute(
         select(DeveloperIdentity).where(DeveloperIdentity.organization_id == org.id)
     )
     devs = devs_result.scalars().all()
+    if not devs:
+        return []
+
+    commit_filters = [Commit.organization_id == org.id, Commit.developer_id.is_not(None)]
+    if start_date is not None:
+        commit_filters.append(Commit.committed_at >= start_date)
+    if end_date is not None:
+        commit_filters.append(Commit.committed_at <= end_date)
+
+    stats_result = await db.execute(
+        select(
+            Commit.developer_id,
+            func.count(Commit.id),
+            func.coalesce(func.sum(Commit.additions), 0),
+            func.coalesce(func.sum(Commit.deletions), 0),
+            func.max(Commit.committed_at),
+        )
+        .where(*commit_filters)
+        .group_by(Commit.developer_id)
+    )
+    stats_by_dev = {
+        row[0]: (int(row[1] or 0), int(row[2] or 0), int(row[3] or 0), row[4])
+        for row in stats_result.all()
+    }
+
+    focus_result = await db.execute(
+        select(Commit.developer_id, CommitAnalysis.developer_focus)
+        .join(Commit, Commit.id == CommitAnalysis.commit_id)
+        .where(*commit_filters, CommitAnalysis.developer_focus.is_not(None))
+        .distinct()
+    )
+    focus_by_dev: dict[uuid.UUID, list[str]] = defaultdict(list)
+    for dev_id, focus in focus_result.all():
+        if focus and len(focus_by_dev[dev_id]) < 5:
+            focus_by_dev[dev_id].append(focus)
 
     output: list[DeveloperActivityOut] = []
     for dev in devs:
-        commit_filters = [Commit.developer_id == dev.id, Commit.organization_id == org.id]
-        if start_date is not None:
-            commit_filters.append(Commit.committed_at >= start_date)
-        if end_date is not None:
-            commit_filters.append(Commit.committed_at <= end_date)
-
-        stats_result = await db.execute(
-            select(
-                func.count(Commit.id),
-                func.coalesce(func.sum(Commit.additions), 0),
-                func.coalesce(func.sum(Commit.deletions), 0),
-                func.max(Commit.committed_at),
-            ).where(*commit_filters)
-        )
-        commit_count, additions, deletions, last_active = stats_result.one()
-        if (start_date is not None or end_date is not None) and (commit_count or 0) == 0:
+        commit_count, additions, deletions, last_active = stats_by_dev.get(dev.id, (0, 0, 0, None))
+        if (start_date is not None or end_date is not None) and commit_count == 0:
             continue
-
-        focus_result = await db.execute(
-            select(CommitAnalysis.developer_focus)
-            .join(Commit, Commit.id == CommitAnalysis.commit_id)
-            .where(
-                *commit_filters,
-                CommitAnalysis.developer_focus.is_not(None),
-            )
-            .distinct()
-            .limit(5)
-        )
-        focus_areas = [row[0] for row in focus_result.all() if row[0]]
 
         output.append(
             DeveloperActivityOut(
@@ -137,10 +151,10 @@ async def list_developer_activity(
                 email=dev.email,
                 avatar_url=dev.avatar_url,
                 is_verified=dev.is_verified,
-                commit_count=commit_count or 0,
-                additions=int(additions or 0),
-                deletions=int(deletions or 0),
-                recent_focus=focus_areas,
+                commit_count=commit_count,
+                additions=additions,
+                deletions=deletions,
+                recent_focus=focus_by_dev.get(dev.id, []),
                 last_active_at=last_active,
             )
         )
@@ -231,6 +245,12 @@ async def get_executive_summary(
         f"{start_date.isoformat() if start_date else 'none'}:"
         f"{end_date.isoformat() if end_date else 'none'}:{len(commits)}:{commits[0].sha[:8]}"
     )
+
+    now_mono = time.monotonic()
+    mem_hit = _EXEC_SUMMARY_CACHE.get(cache_key)
+    if mem_hit and (now_mono - mem_hit[0]) < _EXEC_SUMMARY_TTL_SECONDS:
+        return mem_hit[1]
+
     cached = None
     redis_client = None
     try:
@@ -248,7 +268,9 @@ async def get_executive_summary(
                 await redis_client.aclose()
         except Exception:
             pass
-        return json.loads(cached)
+        parsed_cached = json.loads(cached)
+        _EXEC_SUMMARY_CACHE[cache_key] = (now_mono, parsed_cached)
+        return parsed_cached
 
     sorted_devs = sorted(dev_groups.values(), key=lambda d: d["commit_count"], reverse=True)
 
@@ -332,6 +354,11 @@ async def get_executive_summary(
         },
         "developer_summaries": developer_summaries,
     }
+
+    if len(_EXEC_SUMMARY_CACHE) >= _EXEC_SUMMARY_MAX_ENTRIES:
+        oldest_key = min(_EXEC_SUMMARY_CACHE, key=lambda k: _EXEC_SUMMARY_CACHE[k][0])
+        _EXEC_SUMMARY_CACHE.pop(oldest_key, None)
+    _EXEC_SUMMARY_CACHE[cache_key] = (time.monotonic(), payload)
 
     if redis_client:
         try:

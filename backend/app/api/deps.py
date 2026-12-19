@@ -42,14 +42,29 @@ async def get_current_user(
 
 async def get_current_org(
     x_organization_id: str | None = Header(default=None, alias="X-Organization-Id"),
-    current_user: User = Depends(get_current_user),
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     db: AsyncSession = Depends(get_db),
 ) -> Organization:
-    """Resolve and verify tenant organization membership for strict data isolation."""
+    """Resolve user and verify tenant organization membership in a single SQL query."""
+    if not credentials:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication required",
+        )
+    try:
+        payload = decode_access_token(credentials.credentials)
+        user_id = uuid.UUID(payload["sub"])
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired token",
+        ) from exc
+
     stmt = (
-        select(Organization, OrgMembership)
+        select(Organization, User.is_active)
         .join(OrgMembership, OrgMembership.organization_id == Organization.id)
-        .where(OrgMembership.user_id == current_user.id)
+        .join(User, User.id == OrgMembership.user_id)
+        .where(User.id == user_id)
     )
     if x_organization_id:
         try:
@@ -65,4 +80,10 @@ async def get_current_org(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="You do not belong to the requested organization",
         )
-    return row[0]
+    org, is_active = row
+    if not is_active:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="User account not found or inactive",
+        )
+    return org

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AlertTriangle, Calendar, CheckCircle2, FileBarChart, Loader2, X } from "lucide-react";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, getCachedResponse } from "@/lib/api";
 import type { ActivityReport } from "@/lib/types";
 import { EvidenceBadgeList } from "@/components/EvidenceBadgeList";
 import { ReportsSkeleton } from "@/components/Skeletons";
@@ -15,7 +15,13 @@ export default function ReportsPage() {
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
+    const cached = getCachedResponse<ActivityReport[]>("/reports");
+    if (cached) {
+      setReports(cached);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
     apiFetch<ActivityReport[]>("/reports")
       .then((list) => {
         if (!cancelled) setReports(list);

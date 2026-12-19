@@ -40,38 +40,41 @@ async def get_dashboard_overview(
     org: Organization = Depends(get_current_org),
     db: AsyncSession = Depends(get_db),
 ) -> dict:
-    """Return high-level executive KPIs for the organization dashboard."""
-    repo_count = await db.scalar(
-        select(func.count(Repository.id)).where(
-            Repository.organization_id == org.id, Repository.is_active.is_(True)
-        )
-    )
-
+    """Return high-level executive KPIs for the organization dashboard in a single DB round-trip."""
     commit_filters = [Commit.organization_id == org.id]
     if start_date is not None:
         commit_filters.append(Commit.committed_at >= start_date)
     if end_date is not None:
         commit_filters.append(Commit.committed_at <= end_date)
 
-    commit_count = await db.scalar(select(func.count(Commit.id)).where(*commit_filters))
-    analyzed_count = await db.scalar(
+    repo_sq = (
+        select(func.count(Repository.id))
+        .where(Repository.organization_id == org.id, Repository.is_active.is_(True))
+        .scalar_subquery()
+    )
+    commit_sq = select(func.count(Commit.id)).where(*commit_filters).scalar_subquery()
+    analyzed_sq = (
         select(func.count(CommitAnalysis.id))
         .join(Commit, Commit.id == CommitAnalysis.commit_id)
         .where(*commit_filters)
+        .scalar_subquery()
     )
-    developer_count = await db.scalar(
-        select(func.count(func.distinct(Commit.developer_id))).where(
-            *commit_filters, Commit.developer_id.is_not(None)
-        )
+    developer_sq = (
+        select(func.count(func.distinct(Commit.developer_id)))
+        .where(*commit_filters, Commit.developer_id.is_not(None))
+        .scalar_subquery()
     )
-    high_risk_count = await db.scalar(
+    high_risk_sq = (
         select(func.count(CommitAnalysis.id))
         .join(Commit, Commit.id == CommitAnalysis.commit_id)
-        .where(
-            *commit_filters,
-            CommitAnalysis.risk_level.in_(["high", "critical"]),
-        )
+        .where(*commit_filters, CommitAnalysis.risk_level.in_(["high", "critical"]))
+        .scalar_subquery()
     )
+
+    row = (
+        await db.execute(select(repo_sq, commit_sq, analyzed_sq, developer_sq, high_risk_sq))
+    ).one()
+    repo_count, commit_count, analyzed_count, developer_count, high_risk_count = row
 
     return {
         "organization": {"id": str(org.id), "name": org.name, "plan": org.plan},

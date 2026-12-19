@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Sidebar } from "@/components/Sidebar";
 import { DashboardWorkspaceSkeleton } from "@/components/Skeletons";
-import { apiFetch, getAuthToken, setSelectedOrgId } from "@/lib/api";
+import { apiFetch, getAuthToken, getCachedUser, setCachedUser, setSelectedOrgId } from "@/lib/api";
 import type { User } from "@/lib/types";
 
 export function DashboardAuthShell({ children }: { children: React.ReactNode }) {
@@ -19,9 +19,20 @@ export function DashboardAuthShell({ children }: { children: React.ReactNode }) 
       return;
     }
 
+    // Hydrate instantly from sessionStorage cache to avoid auth waterfall
+    const cached = getCachedUser<User>();
+    if (cached) {
+      setUser(cached);
+      if (cached.organizations.length > 0) {
+        setSelectedOrgId(cached.organizations[0].id);
+      }
+      setReady(true);
+    }
+
     apiFetch<User>("/auth/me")
       .then((u) => {
         setUser(u);
+        setCachedUser(u);
         if (u.organizations.length > 0) {
           setSelectedOrgId(u.organizations[0].id);
         }
